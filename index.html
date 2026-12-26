@@ -16,7 +16,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 button{background:var(--line);border:0;border-radius:14px;padding:10px 16px;min-height:42px;cursor:pointer}
 input,textarea,select{background:#111113;border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;min-width:0}
 textarea{resize:vertical}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
 </style>
 </head>
 <body>
@@ -180,6 +180,12 @@ let S=seed();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=Object.assign(seed(),o)}catch(e){}
 let V={tab:'home'};
 const ROOTS=['home','train','importer','profile'];
+const VERSION='11';
+/* movimento: segue o celular, a menos que a pessoa escolha no app (S.motion: 'on' ou 'off') */
+const reduceQ=matchMedia('(prefers-reduced-motion:reduce)');
+const calm={get matches(){return S.motion==='off'||(S.motion!=='on'&&reduceQ.matches)}};
+const applyMotion=()=>document.documentElement.classList.toggle('calm',calm.matches);
+const motionCard=()=>reduceQ.matches&&!S.motion?`<div class="card"><h2>Animações desligadas</h2><div class="mut">Seu celular está pedindo para reduzir animações (acessibilidade ou economia de energia).</div>${btn('motion','Ligar no Carga','pri wide','data-id="on"')}${btn('motion','Manter desligadas','link wide','data-id="off"')}</div>`:'';
 
 /* ---------- armazenamento: cópia no aparelho + cópia privada na conta ---------- */
 let cloudState='';
@@ -560,7 +566,7 @@ home(){
   const mon=weekStart(Date.now()),plan=sched();
   let h=`<div class="card"><div class="week">${['S','T','Q','Q','S','S','D'].map((l,i)=>{const d=shift(mon,i),on=S.sessions.some(s=>same(s.date,d));return `<div><small>${l}</small><i class="${on?'on ':''}${plan?.[i]?'plan ':''}${same(d,Date.now())?'today':''}">${d.getDate()}</i></div>`}).join('')}</div></div>`;
   h+=S.draft?`<div class="card"><span class="tag">EM ANDAMENTO</span><h2>${esc(S.draft.dayName)}</h2>${btn('resume','Continuar treino','pri wide')}</div>`:todayCard();
-  h+=installCard()+`<div class="sec">Últimos treinos</div>`;
+  h+=motionCard()+installCard()+`<div class="sec">Últimos treinos</div>`;
   h+=S.sessions.length?S.sessions.slice(-3).reverse().map(workoutCard).join(''):empty('dumb','Sem treinos');
   return{title:'Início',html:h};
 },
@@ -664,10 +670,11 @@ calendar(){
 backup(){
   return{title:'Configurações',act:backBtn('profile'),html:`<div class="card"><h2>Descanso</h2><label class="mut">Segundos entre séries (0 desliga)<input inputmode="numeric" data-rsecs value="${esc(S.restSecs)}"></label>
   <div class="row" style="margin-top:10px"><span class="grow mut">Manter a tela ligada durante o treino</span>${btn('awake',S.awake?'Ligado':'Desligado',S.awake?'pri':'')}</div></div>
+  <div class="card"><h2>Animações</h2><div class="mut">${calm.matches?'Desligadas':'Ligadas'}${S.motion?'':' (seguindo o celular)'}${reduceQ.matches?'. O celular pede para reduzir.':'.'}</div>${btn('motion',calm.matches?'Ligar animações':'Desligar animações',calm.matches?'pri wide':'wide',`data-id="${calm.matches?'on':'off'}"`)}</div>
   <div class="card"><h2>Progressão</h2><label class="mut">Quanto sugerir a mais, em kg (0 desliga)<input inputmode="decimal" data-inc value="${fmt(S.inc)}"></label><div class="mut" style="margin-top:8px">A sugestão aparece em exercícios com reps alvo definidas (Splits → Editar).</div></div>
   <div class="card"><h2>Instalar como app</h2><div class="mut">Passo a passo para Chrome, Firefox, Brave e Safari.</div>${btn('tab','Ver tutorial','wide','data-id="install"')}</div>
   <div class="card"><h2>Exportar backup</h2><div class="mut">Seus dados ficam só neste celular. Limpar os dados do Chrome ou do app apaga tudo, então guarde um backup de vez em quando.</div>${btn('export','Baixar backup','pri wide')}${btn('copy','Copiar backup como texto','wide')}<textarea id="out" class="wide" rows="4" hidden readonly></textarea></div>
-  <div class="card"><h2>Importar</h2><div class="mut">Substitui os dados atuais pelos do backup.</div>${btn('import','Escolher arquivo','wide')}<textarea id="in" class="wide" rows="3" placeholder="ou cole o texto do backup aqui"></textarea>${btn('paste','Importar texto colado','wide')}</div>`};
+  <div class="card"><h2>Importar</h2><div class="mut">Substitui os dados atuais pelos do backup.</div>${btn('import','Escolher arquivo','wide')}<textarea id="in" class="wide" rows="3" placeholder="ou cole o texto do backup aqui"></textarea>${btn('paste','Importar texto colado','wide')}</div><div class="mut" style="text-align:center">Carga · versão ${VERSION}</div>`};
 }
 };
 function chart(p,val){
@@ -681,6 +688,7 @@ function chart(p,val){
   <text x="${p.length===1?W/2-16:40}" y="${H-4}">${d(p[0].date)}</text>${p.length>1?`<text x="${W}" y="${H-4}" text-anchor="end">${d(p[p.length-1].date)}</text>`:''}</svg>`;
 }
 function render(){
+  applyMotion();
   const r=screens[S.profile.done||V.tab==='install'?V.tab:'welcome']();
   nav.hidden=!S.profile.done;
   title.textContent=r.title;view.innerHTML=r.html;act.innerHTML=(S.profile.done&&['home','train','importer','profile'].includes(V.tab)?fireBtn():'')+(r.act||'');
@@ -703,6 +711,7 @@ const curSplit=()=>S.splits.find(x=>x.id===V.id);
 const curDay=()=>curSplit().days.find(x=>x.id===V.day);
 const actions={
   tab:d=>go(d.id),
+  motion(d){S.motion=d.id;save();render();if(!calm.matches)enter({tab:V.tab},V)},
   up:d=>up(d.id),
   resume:()=>go('session'),
   smove(d){move(S.draft.ex,+d.i,+d.n);save();render()},
@@ -929,7 +938,6 @@ async function wake(){
 addEventListener('visibilitychange',()=>{tick();wake()});
 document.addEventListener('click',()=>setTimeout(wake,100));
 /* ---------- movimento ---------- */
-const calm=matchMedia('(prefers-reduced-motion:reduce)');
 const OUT='cubic-bezier(.2,.8,.2,1)',SPRING='cubic-bezier(.3,1.5,.5,1)';
 function anim(el,frames,o){if(!el||calm.matches||!el.animate)return null;return el.animate(frames,{duration:300,easing:OUT,...(typeof o==='number'?{duration:o}:o)})}
 const from=(el,transform,o,opacity=0)=>anim(el,[{transform,opacity},{transform:'none',opacity:1}],o);
@@ -1031,6 +1039,9 @@ let swipe=null;
 toastBox.addEventListener('touchstart',e=>{swipe={x:e.touches[0].clientX,d:0}},{passive:true});
 toastBox.addEventListener('touchmove',e=>{if(!swipe)return;swipe.d=e.touches[0].clientX-swipe.x;toastBox.style.translate=swipe.d+'px 0'},{passive:true});
 toastBox.addEventListener('touchend',()=>{if(!swipe)return;const d=swipe.d;swipe=null;toastBox.style.translate='';if(Math.abs(d)>90)hideToast()});
+reduceQ.addEventListener?.('change',()=>render());
+/* o Safari do iPhone só mostra o efeito de toque (:active) com um ouvinte de toque */
+document.addEventListener('touchstart',()=>{},{passive:true});
 /* botão voltar do Android */
 history.replaceState(V,'');
 addEventListener('popstate',e=>{
