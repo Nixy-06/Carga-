@@ -1,0 +1,47 @@
+# Carga
+
+A minimalist workout logger that runs in the browser and installs like an app. The interface is in Brazilian Portuguese.
+
+**Live app:** https://nixy-06.github.io/Carga-/
+
+## Features
+
+- Log sets, reps and weight during a session
+- Create and edit your own splits, or start from a preset
+- Import a routine from plain text
+- History, charts, personal records and weekly sets per muscle (with a body map)
+- Load progression suggestions, optional reps in reserve (RIR) and deload weeks
+- Ghost mode to compare with your last session
+- Rest timer, automatic warm-up sets, streaks and milestones
+- Selectable themes and animations
+- Works offline
+
+## Install
+
+Open the live app on your phone, then:
+
+- **Android (Chrome, Brave):** menu → *Add to Home screen* or *Install app*
+- **iOS (Safari):** Share → *Add to Home Screen*
+
+## Data and privacy
+
+There is no account and no server-side storage: your data stays in your browser. Clearing site data erases it, so export a backup from the settings screen now and then.
+
+## Run locally
+
+No build step or dependencies.
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `index.html` | The whole app (HTML, CSS and JavaScript) |
+| `manifest.json` | PWA metadata |
+| `sw.js` | Service worker for offline use |
+| `icon-192.png`, `icon-512.png` | App icons |
