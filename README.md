@@ -8,7 +8,7 @@ A minimalist workout logger that runs in the browser and installs like an app. A
 
 - Log sets, reps and weight during a session
 - Create and edit your own splits, or start from a preset
-- Import a routine from plain text
+- Import a routine from plain text, a photo or a PDF (on-device OCR, with a review screen)
 - History, charts, personal records and weekly sets per muscle
 - Detailed muscle map with 19 regions and last-trained view
 - Plate calculator, per-exercise rest time and CSV export
@@ -32,7 +32,7 @@ There is no account and no server-side storage: your data stays in your browser.
 
 ## Run locally
 
-No build step or dependencies.
+No build step. Photo and PDF import load Tesseract.js and PDF.js from jsDelivr on demand.
 
 ```bash
 python3 -m http.server 8000
