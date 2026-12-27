@@ -1,6 +1,6 @@
 # Carga
 
-A minimalist workout logger that runs in the browser and installs like an app. The interface is in Brazilian Portuguese.
+A minimalist workout logger that runs in the browser and installs like an app. Available in Portuguese, English and Spanish.
 
 **Live app:** https://nixy-06.github.io/Carga-/
 
@@ -9,10 +9,13 @@ A minimalist workout logger that runs in the browser and installs like an app. T
 - Log sets, reps and weight during a session
 - Create and edit your own splits, or start from a preset
 - Import a routine from plain text
-- History, charts, personal records and weekly sets per muscle (with a body map)
+- History, charts, personal records and weekly sets per muscle
+- Detailed muscle map with 19 regions and last-trained view
+- Plate calculator, per-exercise rest time and CSV export
 - Load progression suggestions, optional reps in reserve (RIR) and deload weeks
 - Ghost mode to compare with your last session
-- Rest timer, automatic warm-up sets, streaks and milestones
+- Exercise library with instructions (67 exercises)
+- Rest timer, configurable warm-up sets, streaks and milestones
 - Selectable themes and animations
 - Works offline
 

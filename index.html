@@ -166,6 +166,10 @@ body.resting main{padding-bottom:calc(env(safe-area-inset-bottom) + 170px)}
 .bodies{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:center;margin-top:12px}
 .region{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}.region .row{margin-top:4px}.bodies g[role=button]:focus{outline:none}.bodies g[role=button]:focus-visible{filter:brightness(1.5)}
 .bodies svg{width:100%;max-height:360px;display:block;margin:0 auto 4px}
+.wstep{display:flex;align-items:center;gap:8px;margin-top:8px}.wstep input{width:64px;flex:none;text-align:center}.wstep button{margin-left:auto}
+.steps{margin:10px 0 12px;padding-left:20px}.steps li{margin-top:8px;line-height:1.45}
+.pill{display:inline-block;padding:3px 9px;border-radius:99px;background:var(--line);font-size:13px;margin-bottom:4px}
+#lsearch{width:100%;margin-bottom:10px}.libx{cursor:pointer}
 @supports (-webkit-touch-callout:none){input,textarea,select{font-size:16px}}
 html[data-theme=brasa]{--bg:#0c0605;--card:#1e130f;--line:#33221b;--txt:#fff;--mut:#a8948a;--acc:#ff7a33;--onacc:#220c00;--field:#130b08;--nav:#170e0b;--soft:#ff7a3326;--ava:#5a240c;--toast:#40291f;--link:#ffa26b;--dim:#62473b}
 html[data-theme=floresta]{--bg:#050b07;--card:#111d15;--line:#203327;--txt:#f2fff6;--mut:#8ba596;--acc:#3ddc84;--onacc:#032312;--field:#0a120d;--nav:#0d1710;--soft:#3ddc8426;--ava:#14472b;--toast:#274033;--link:#72eaa8;--dim:#3f5a4a}
@@ -199,12 +203,61 @@ html[data-theme=claro] body{color-scheme:light}
 <script>
 'use strict';
 const KEY='carga.v1';
+const DICT={"Início":["Home","Inicio"],"Treino":["Workout","Entreno"],"Importar":["Import","Importar"],"Perfil":["Profile","Perfil"],"Voltar":["Back","Volver"],"Salvar":["Save","Guardar"],"Cancelar":["Cancel","Cancelar"],"Excluir":["Delete","Eliminar"],"Ok":["OK","OK"],"Fechar":["Close","Cerrar"],"Remover":["Remove","Quitar"],"Editar":["Edit","Editar"],"Duplicar":["Duplicate","Duplicar"],"Usar":["Use","Usar"],"Subir":["Move up","Subir"],"Descer":["Move down","Bajar"],"Desfazer":["Undo","Deshacer"],"Pular":["Skip","Saltar"],"Ligado":["On","Activado"],"Desligado":["Off","Desactivado"],"desligado":["off","desactivado"],"Concluir":["Finish","Terminar"],"Finalizar":["Finish","Terminar"],"Carga instalado":["Carga installed","Carga instalado"],"⚠ não salvou":["⚠ not saved","⚠ no se guardó"],"Preto e azul":["Black and blue","Negro y azul"],"Brasa":["Ember","Brasa"],"Floresta":["Forest","Bosque"],"Oceano":["Ocean","Océano"],"Claro":["Light","Claro"],"Pulso":["Pulse","Pulso"],"Faíscas":["Sparks","Chispas"],"Folhas":["Leaves","Hojas"],"Bolhas":["Bubbles","Burbujas"],"Confete":["Confetti","Confeti"],"Do tema ({})":["Theme default ({})","Del tema ({})"],"Ligar no Carga":["Turn on in Carga","Activar en Carga"],"Manter desligadas":["Keep off","Dejar desactivadas"],"Animações desligadas":["Animations are off","Animaciones desactivadas"],"Seu celular está pedindo para reduzir animações (acessibilidade ou economia de energia).":["Your phone is asking to reduce motion (accessibility or battery saver).","Tu teléfono pide reducir animaciones (accesibilidad o ahorro de energía)."],"Como instalar":["How to install","Cómo instalar"],"Instalar o app":["Install the app","Instalar la app"],"Use como aplicativo":["Use it as an app","Úsalo como app"],"Ícone próprio, tela cheia e funcionamento sem internet.":["Own icon, full screen and works offline.","Icono propio, pantalla completa y funciona sin internet."],"Toque no menu":["Tap the menu","Toca el menú"],", no canto superior direito.":[", at the top right.",", arriba a la derecha."],"Toque em":["Tap","Toca"],"Adicionar à tela inicial":["Add to Home screen","Añadir a pantalla de inicio"],"(ou":["(or","(o"],"Instalar app":["Install app","Instalar app"],").":[").",")."],"Escolha":["Choose","Elige"],"Instalar":["Install","Instalar"],", não \"Criar atalho\".":[", not \"Create shortcut\".",", no \"Crear acceso directo\"."],"O Carga aparece na gaveta de apps, como qualquer outro.":["Carga shows up in the app drawer like any other app.","Carga aparece en el cajón de apps como cualquier otra."],".":[".","."],"Adicionar app à tela inicial":["Add app to Home screen","Añadir app a pantalla de inicio"],"). Pode estar dentro de \"Mais\".":["). It may be under \"More\".","). Puede estar dentro de \"Más\"."],"Confirme em":["Confirm with","Confirma en"],"Adicionar":["Add","Añadir"],"No Firefox o ícone pode ficar só na tela inicial.":["On Firefox the icon may only be on the Home screen.","En Firefox el icono puede quedar solo en la pantalla de inicio."],", se aparecer.":[", if it appears.",", si aparece."],"Se a opção não estiver no menu, procure em \"Personalizar menu\". Em alguns aparelhos o Brave cria apenas um atalho; nesse caso, use o Chrome.":["If the option is not in the menu, check \"Customize menu\". On some devices Brave only creates a shortcut; in that case use Chrome.","Si la opción no está en el menú, busca en \"Personalizar menú\". En algunos equipos Brave solo crea un acceso directo; en ese caso usa Chrome."],"Compartilhar":["Share","Compartir"],"(em alguns iPhones, primeiro em":["(on some iPhones, first tap","(en algunos iPhone, primero en"],"Role e toque em":["Scroll and tap","Desliza y toca"],"Adicionar à Tela de Início":["Add to Home Screen","Añadir a pantalla de inicio"],"Se aparecer":["If you see","Si aparece"],"Abrir como App da Web":["Open as Web App","Abrir como app web"],", deixe ligado.":[", keep it on.",", déjalo activado."],"No iPhone, instale antes de registrar treinos: o app instalado guarda os dados separados do Safari.":["On iPhone, install before logging: the installed app keeps its data separate from Safari.","En iPhone, instala antes de registrar: la app instalada guarda los datos aparte de Safari."],"Já está instalado ✓":["Already installed ✓","Ya está instalada ✓"],"Você está usando o Carga como aplicativo.":["You are using Carga as an app.","Estás usando Carga como app."],"Instalar agora":["Install now","Instalar ahora"],"Ou pelo menu":["Or from the menu","O desde el menú"],"Meu split":["My split","Mi rutina"],"Treino A":["Workout A","Entreno A"],"Treino B":["Workout B","Entreno B"],"Treino livre":["Free workout","Entreno libre"],"Split importado":["Imported split","Rutina importada"],"{} (cópia)":["{} (copy)","{} (copia)"],"Upper / Lower":["Upper / Lower","Torso / Pierna"],"Força e Hipertrofia":["Strength and Size","Fuerza e hipertrofia"],"Força 5×5":["5×5 Strength","Fuerza 5×5"],"Push Pull Legs Upper Lower":["Push Pull Legs Upper Lower","Push Pull Legs Upper Lower"],"Full Body A":["Full Body A","Full Body A"],"Upper força":["Upper strength","Torso fuerza"],"Lower força":["Lower strength","Pierna fuerza"],"Upper volume":["Upper volume","Torso volumen"],"Lower volume":["Lower volume","Pierna volumen"],"Força A":["Strength A","Fuerza A"],"Força B":["Strength B","Fuerza B"],"Peito e Costas":["Chest and Back","Pecho y espalda"],"Ombros e Braços":["Shoulders and Arms","Hombros y brazos"],"Pernas":["Legs","Piernas"],"3 dias por semana":["3 days a week","3 días por semana"],"4 dias por semana":["4 days a week","4 días por semana"],"5 dias por semana":["5 days a week","5 días por semana"],"iniciante":["beginner","principiante"],"intermediário":["intermediate","intermedio"],"avançado":["advanced","avanzado"],"corpo todo a cada treino":["whole body every session","cuerpo completo cada sesión"],"cada músculo 2×":["each muscle 2×","cada músculo 2×"],"inspirado no PHUL":["inspired by PHUL","inspirado en PHUL"],"3 treinos":["3 workouts","3 entrenos"],"faça 2 voltas na semana (6 dias)":["run it twice a week (6 days)","haz 2 vueltas por semana (6 días)"],"híbrido popularizado por Jeff Nippard":["hybrid popularized by Jeff Nippard","híbrido popularizado por Jeff Nippard"],"6 dias por semana":["6 days a week","6 días por semana"],"divisão de Arnold Schwarzenegger":["Arnold Schwarzenegger's split","división de Arnold Schwarzenegger"],"3 dias por semana, alternando A e B":["3 days a week, alternating A and B","3 días por semana, alternando A y B"],"inspirado no StrongLifts":["inspired by StrongLifts","inspirado en StrongLifts"],"Escolha seu split":["Choose your split","Elige tu rutina"],"Usar este":["Use this","Usar esta"],"Montados com base no consenso do ACSM (2026): os de hipertrofia treinam os músculos grandes cerca de 2 vezes por semana, com perto de 10 séries ou mais. O 5×5 é focado em força. São modelos próprios, não programas oficiais dos autores citados. Depois de escolher, edite o que quiser.":["Built on the ACSM (2026) consensus: the muscle-building ones train large muscles about twice a week with around 10 sets or more. The 5×5 focuses on strength. These are our own templates, not official programs from the authors named. Edit anything after choosing.","Basados en el consenso del ACSM (2026): los de hipertrofia trabajan los músculos grandes unas 2 veces por semana con cerca de 10 series o más. El 5×5 se centra en fuerza. Son plantillas propias, no programas oficiales de los autores citados. Después de elegir, edita lo que quieras."],"Importar meu treino":["Import my routine","Importar mi rutina"],"Montar do zero":["Build from scratch","Crear desde cero"],"Há um treino em andamento":["A workout is in progress","Hay un entreno en curso"],"Descartar \"{}\" e começar outro?":["Discard \"{}\" and start another?","¿Descartar \"{}\" y empezar otro?"],"Descartar e começar":["Discard and start","Descartar y empezar"],"Nenhuma série marcada":["No sets checked","Ninguna serie marcada"],"Toque no ✓ das séries feitas antes de finalizar.":["Tap ✓ on the sets you did before finishing.","Toca ✓ en las series hechas antes de terminar."],"Voltar ao treino":["Back to workout","Volver al entreno"],"Finalizar treino?":["Finish workout?","¿Terminar entreno?"],"{} série(s) preenchida(s) sem ✓ não serão salvas.":["{} filled set(s) without ✓ will not be saved.","{} serie(s) sin ✓ no se guardarán."],"Só as séries marcadas com ✓ entram no histórico.":["Only sets marked ✓ go to history.","Solo las series con ✓ entran al historial."],"Aplicar as mudanças de exercícios/séries à rotina":["Apply exercise/set changes to the routine","Aplicar los cambios de ejercicios/series a la rutina"],"Maior carga: {} kg":["Heaviest load: {} kg","Carga máxima: {} kg"],"Melhor 1RM estimado: {} kg":["Best estimated 1RM: {} kg","Mejor 1RM estimado: {} kg"],"Mais repetições: {}":["Most reps: {}","Más repeticiones: {}"],"Levar o histórico junto?":["Move the history too?","¿Llevar el historial?"],"\"{}\" tem registros. \"{}\" é o mesmo exercício com outro nome?":["\"{}\" has records. Is \"{}\" the same exercise under a new name?","\"{}\" tiene registros. ¿\"{}\" es el mismo ejercicio con otro nombre?"],"Sim, levar o histórico":["Yes, move history","Sí, llevar el historial"],"Não, é outro exercício":["No, different exercise","No, es otro ejercicio"],"Duração":["Duration","Duración"],"Volume":["Volume","Volumen"],"Séries":["Sets","Series"],"Série":["Set","Serie"],"Anterior":["Previous","Anterior"],"Feito":["Done","Hecho"],"min":["min","min"],"+ Aquecimento":["+ Warm-up","+ Calentamiento"],"AQUECIMENTO":["WARM-UP","CALENTAMIENTO"],"Marcar aquecimento {}":["Check warm-up {}","Marcar calentamiento {}"],"Marcar série {}":["Check set {}","Marcar serie {}"],"Peso, série {}":["Weight, set {}","Peso, serie {}"],"Repetições, série {}":["Reps, set {}","Repeticiones, serie {}"],"+ Adicionar série":["+ Add set","+ Añadir serie"],"Remover última série":["Remove last set","Quitar última serie"],"+ Adicionar exercício":["+ Add exercise","+ Añadir ejercicio"],"Escolher da biblioteca":["Pick from library","Elegir de la biblioteca"],"Descartar treino":["Discard workout","Descartar entreno"],"Semana leve.":["Deload week.","Semana de descarga."],"Use cerca de 10% menos carga e pare antes da falha.":["Use about 10% less weight and stop before failure.","Usa un 10% menos de carga y para antes del fallo."],"Subir exercício":["Move exercise up","Subir ejercicio"],"Descer exercício":["Move exercise down","Bajar ejercicio"],"Trocar exercício":["Change exercise","Cambiar ejercicio"],"Remover exercício":["Remove exercise","Quitar ejercicio"],"Alvo: {} reps ·  Última: {}":["Target: {} reps · Last: {}","Objetivo: {} reps · Última: {}"],"Alvo: {} reps":["Target: {} reps","Objetivo: {} reps"],"Última: {}":["Last: {}","Última: {}"],"Sem registro anterior":["No previous record","Sin registro anterior"],"Descanso: {}":["Rest: {}","Descanso: {}"],"Anilhas":["Plates","Discos"],"Como fazer":["How to","Cómo hacerlo"],"Tente":["Try","Prueba"],"APLICADO":["APPLIED","APLICADO"],"Bateu o alvo com folga.":["You beat the target comfortably.","Superaste el objetivo con margen."],"Você bateu o alvo em todas as séries.":["You hit the target on every set.","Lograste el objetivo en todas las series."],"Sobraram 3 ou mais reps em todas as séries.":["You had 3+ reps left on every set.","Te sobraron 3 o más reps en todas las series."],"Anotações (ajuste do banco, pegada…)":["Notes (seat setting, grip…)","Notas (ajuste del banco, agarre…)"],"Sem evolução há {} semanas.":["No progress for {} weeks.","Sin progreso hace {} semanas."],"Tente uma repetição a mais, ou reduza cerca de 10% da carga e suba de novo.":["Try one more rep, or drop the weight about 10% and build back up.","Prueba una repetición más, o baja un 10% la carga y vuelve a subir."],"Tente uma série a mais ou uma variação mais difícil.":["Try an extra set or a harder variation.","Prueba una serie más o una variante más difícil."],"Última vez: {} {}. Marque uma série para começar.":["Last time: {} {}. Check a set to begin.","Última vez: {} {}. Marca una serie para empezar."],"{} {} à frente do fantasma":["{} {} ahead of your ghost","{} {} por delante del fantasma"],"{} {} atrás do fantasma":["{} {} behind your ghost","{} {} por detrás del fantasma"],"Empatado com o fantasma":["Tied with your ghost","Empatado con el fantasma"],"{} repetições na reserva":["{} reps in reserve","{} repeticiones en reserva"],"Quantas reps sobraram?":["How many reps were left?","¿Cuántas reps sobraron?"],"Reserva: {}":["In reserve: {}","En reserva: {}"],"Nome do exercício":["Exercise name","Nombre del ejercicio"],"Trocar ou renomear exercício":["Change or rename exercise","Cambiar o renombrar ejercicio"],"Confira a série":["Check the set","Revisa la serie"],"Preencha o número de repetições (inteiro) e, se usar carga, o peso.":["Enter the reps (a whole number) and the weight if you use one.","Escribe las repeticiones (entero) y el peso si usas carga."],"Semana leve ligada por 7 dias":["Deload week on for 7 days","Descarga activada por 7 días"],"Digite a carga da 1ª série (acima de 2,5 kg)":["Enter the first set weight (above 2.5 kg)","Escribe la carga de la 1ª serie (más de 2,5 kg)"],"Aquecimento removido":["Warm-up removed","Calentamiento quitado"],"Série removida":["Set removed","Serie quitada"],"{} removido":["{} removed","{} quitado"],"Treino descartado":["Workout discarded","Entreno descartado"],"{} adicionado":["{} added","{} añadido"],"Anilhas: peso total em kg":["Plates: total weight in kg","Discos: peso total en kg"],"Informe um peso a partir de {} kg (o peso da barra).":["Enter at least {} kg (the bar weight).","Escribe al menos {} kg (el peso de la barra)."],"Só a barra de {} kg.":["Just the {} kg bar.","Solo la barra de {} kg."],"Em cada lado: {} kg (barra de {} kg).":["Each side: {} kg ({} kg bar).","Por lado: {} kg (barra de {} kg)."],"Em cada lado: {} kg (barra de {} kg). Faltam {} kg por lado.":["Each side: {} kg ({} kg bar). {} kg short per side.","Por lado: {} kg (barra de {} kg). Faltan {} kg por lado."],"Trocar peso da barra":["Change bar weight","Cambiar peso de la barra"],"Peso da barra":["Bar weight","Peso de la barra"],"Descanso deste exercício":["Rest for this exercise","Descanso de este ejercicio"],"Usar o padrão ({})":["Use default ({})","Usar el predeterminado ({})"],"Sem descanso":["No rest","Sin descanso"],"Treino concluído":["Workout complete","Entreno completado"],"Recordes batidos":["New records","Récords batidos"],"Hoje você levantou o equivalente a":["Today you lifted the equivalent of","Hoy levantaste el equivalente a"],"Compartilhar cartão":["Share card","Compartir tarjeta"],"{} · {} {} em sequência":["{} · {} {} in a row","{} · {} {} seguidos"],"{} exercícios":["{} exercises","{} ejercicios"],"{} reps":["{} reps","{} reps"],"{} kg × {} reps":["{} kg × {} reps","{} kg × {} reps"],"+ {} exercícios":["+ {} more exercises","+ {} ejercicios"],"Imagem salva nos downloads":["Image saved to downloads","Imagen guardada en descargas"],"dia":["day","día"],"dias":["days","días"],"série":["set","serie"],"séries":["sets","series"],"{} dia":["{} day","{} día"],"{} dias":["{} days","{} días"],"{} série":["{} set","{} serie"],"{} séries":["{} sets","{} series"],"{} treino":["{} workout","{} entreno"],"{} treinos":["{} workouts","{} entrenos"],"{} exercícios estão sem evoluir.":["{} exercises have stalled.","{} ejercicios están estancados."],"{} exercícios pararam e suas séries estão indo até a falha.":["{} exercises stalled and your sets are going to failure.","{} ejercicios se estancaron y tus series llegan al fallo."],"SEMANA LEVE":["DELOAD WEEK","SEMANA DE DESCARGA"],"Até {}":["Until {}","Hasta {}"],"Menos séries e cerca de 10% menos carga. Esses treinos não mudam suas referências.":["Fewer sets and about 10% less weight. These workouts don't change your references.","Menos series y un 10% menos de carga. Estos entrenos no cambian tus referencias."],"Encerrar semana leve":["End deload week","Terminar descarga"],"Que tal uma semana leve?":["How about a deload week?","¿Una semana de descarga?"],"{} Reduzir por 7 dias ajuda a recuperar.":["{} Easing off for 7 days helps you recover.","{} Bajar 7 días ayuda a recuperar."],"Começar semana leve":["Start deload week","Empezar descarga"],"Agora não":["Not now","Ahora no"],"baleia jubarte":["humpback whale","ballena jorobada"],"baleias jubarte":["humpback whales","ballenas jorobadas"],"ônibus":["bus","autobús"],"carro popular":["compact car","coche compacto"],"carros populares":["compact cars","coches compactos"],"pessoa adulta":["adult","persona adulta"],"pessoas adultas":["adults","personas adultas"],"elefante":["elephant","elefante"],"elefantes":["elephants","elefantes"],"piano de cauda":["grand piano","piano de cola"],"pianos de cauda":["grand pianos","pianos de cola"],"caminhão":["truck","camión"],"caminhões":["trucks","camiones"],"avião":["airplane","avión"],"aviões":["airplanes","aviones"],"foguete":["rocket","cohete"],"foguetes":["rockets","cohetes"],"geladeira":["fridge","nevera"],"geladeiras":["fridges","neveras"],"moto":["motorbike","moto"],"motos":["motorbikes","motos"],"Cerca de {}.":["About {}.","Cerca de {}."],"Próximo marco: 1 {}":["Next milestone: 1 {}","Próximo hito: 1 {}"],"Neste mês você levantou":["This month you lifted","Este mes levantaste"],"No total: {} kg, cerca de {}.":["All time: {} kg, about {}.","En total: {} kg, cerca de {}."],"Peito":["Chest","Pecho"],"Costas":["Back","Espalda"],"Ombros":["Shoulders","Hombros"],"Bíceps":["Biceps","Bíceps"],"Tríceps":["Triceps","Tríceps"],"Quadríceps":["Quads","Cuádriceps"],"Posterior":["Hamstrings","Femorales"],"Glúteos":["Glutes","Glúteos"],"Adutores":["Adductors","Aductores"],"Panturrilha":["Calves","Gemelos"],"Abdômen":["Abs","Abdomen"],"Antebraço":["Forearms","Antebrazo"],"Outros":["Other","Otros"],"Peitoral superior":["Upper chest","Pectoral superior"],"Peitoral médio e inferior":["Mid and lower chest","Pectoral medio e inferior"],"Ombro anterior":["Front delts","Deltoides anterior"],"Ombro lateral":["Side delts","Deltoides lateral"],"Ombro posterior":["Rear delts","Deltoides posterior"],"Trapézio":["Traps","Trapecio"],"Meio das costas":["Mid back","Espalda media"],"Dorsais":["Lats","Dorsales"],"Lombar":["Lower back","Lumbar"],"Oblíquos":["Obliques","Oblicuos"],"Posterior de coxa":["Hamstrings","Femorales"],"Frente":["Front","Frente"],"ainda não treinado":["not trained yet","aún sin entrenar"],"treinado hoje":["trained today","entrenado hoy"],"treinado ontem":["trained yesterday","entrenado ayer"],"treinado há {} dias":["trained {} days ago","entrenado hace {} días"],"Ainda não treinado":["Not trained yet","Aún sin entrenar"],"Treinado hoje":["Trained today","Entrenado hoy"],"Treinado ontem":["Trained yesterday","Entrenado ayer"],"Treinado há {} dias":["Trained {} days ago","Entrenado hace {} días"],"{}: {} séries":["{}: {} sets","{}: {} series"],"{}: {} série":["{}: {} set","{}: {} serie"],"Músculos":["Muscles","Músculos"],"Mapa muscular":["Muscle map","Mapa muscular"],"Séries da semana":["This week's sets","Series de la semana"],"Último treino":["Last trained","Último entreno"],"Toque num músculo para ver os detalhes.":["Tap a muscle for details.","Toca un músculo para ver detalles."],"Nada nesta semana.":["Nothing this week.","Nada esta semana."],"Cor mais forte: treinado há menos tempo. Sem cor: 4 dias ou mais.":["Stronger color: trained more recently. No color: 4 days or more.","Color más fuerte: entrenado hace menos. Sin color: 4 días o más."],"Cor cheia: 10 séries ou mais. Série direta conta 1; auxiliar, meia (estimativa).":["Full color: 10 sets or more. A direct set counts 1; a supporting one, half (estimate).","Color completo: 10 series o más. La serie directa cuenta 1; la auxiliar, media (estimación)."],"Séries nesta semana":["Sets this week","Series esta semana"],"\"Antes\" é a semana passada. Conta só o músculo principal; aquecimento fica de fora.":["\"Before\" is last week. Counts the main muscle only; warm-ups excluded.","\"Antes\" es la semana pasada. Cuenta solo el músculo principal; sin calentamiento."],"· antes {}":["· before {}","· antes {}"],"Sem treinos nas últimas duas semanas.":["No workouts in the last two weeks.","Sin entrenos en las últimas dos semanas."],"Corrigir músculo":["Fix muscle","Corregir músculo"],"Nenhum exercício.":["No exercises.","Ningún ejercicio."],"Sem exercícios":["No exercises","Sin ejercicios"],"Iniciar treino":["Start workout","Empezar entreno"],"Ver splits prontos":["See preset splits","Ver rutinas listas"],"Comece seu primeiro treino":["Start your first workout","Empieza tu primer entreno"],"Escolha um split pronto ou traga o seu.":["Pick a preset split or bring your own.","Elige una rutina lista o trae la tuya."],"{} não tem treinos":["{} has no workouts","{} no tiene entrenos"],"Adicione treinos a ele ou escolha outro split.":["Add workouts to it or pick another split.","Añade entrenos o elige otra rutina."],"Adicionar treinos":["Add workouts","Añadir entrenos"],"Escolher outro split":["Choose another split","Elegir otra rutina"],"PRÓXIMO DA SEQUÊNCIA":["NEXT IN ROTATION","SIGUIENTE EN LA SECUENCIA"],"HOJE É DESCANSO":["TODAY IS A REST DAY","HOY TOCA DESCANSO"],"HOJE":["TODAY","HOY"],"AMANHÃ":["TOMORROW","MAÑANA"],"Próximo: {}":["Next: {}","Siguiente: {}"],"Treinar mesmo assim":["Train anyway","Entrenar igualmente"],"amanhã":["tomorrow","mañana"],"na próxima {}":["next {}","el próximo {}"],"na próxima {}-feira":["next {}","el próximo {}"],"segunda":["Monday","lunes"],"terça":["Tuesday","martes"],"quarta":["Wednesday","miércoles"],"quinta":["Thursday","jueves"],"sexta":["Friday","viernes"],"sábado":["Saturday","sábado"],"domingo":["Sunday","domingo"],"Seg":["Mon","Lun"],"Ter":["Tue","Mar"],"Qua":["Wed","Mié"],"Qui":["Thu","Jue"],"Sex":["Fri","Vie"],"Sáb":["Sat","Sáb"],"Dom":["Sun","Dom"],"Semana":["Week","Semana"],"Escolha os dias em que você treina e o treino de cada um. Dias de descanso não quebram a sequência.":["Pick your training days and the workout for each. Rest days don't break your streak.","Elige tus días de entreno y qué toca cada uno. Los descansos no rompen la racha."],"Descanso":["Rest","Descanso"],"Treino (seguir a sequência)":["Workout (follow rotation)","Entreno (seguir secuencia)"],"Continuar treino":["Resume workout","Continuar entreno"],"Continuar treino: {}":["Resume workout: {}","Continuar entreno: {}"],"Últimos treinos":["Recent workouts","Últimos entrenos"],"Sem treinos":["No workouts","Sin entrenos"],"+ Treino vazio":["+ Empty workout","+ Entreno vacío"],"Gerenciar splits":["Manage splits","Gestionar rutinas"],"Gerenciar":["Manage","Gestionar"],"Splits prontos":["Preset splits","Rutinas listas"],"Rotinas":["Routines","Rutinas"],"Iniciar rotina":["Start routine","Empezar rutina"],"Adicione treinos em Gerenciar splits.":["Add workouts in Manage splits.","Añade entrenos en Gestionar rutinas."],"Splits":["Splits","Rutinas"],"+ Novo split":["+ New split","+ Nueva rutina"],"Nome do split":["Split name","Nombre de la rutina"],"Treinos na ordem":["Workouts in order","Entrenos en orden"],"Editar exercícios":["Edit exercises","Editar ejercicios"],"Editar split":["Edit split","Editar rutina"],"+ Novo treino":["+ New workout","+ Nuevo entreno"],"Nome do treino":["Workout name","Nombre del entreno"],"Exercícios":["Exercises","Ejercicios"],"Reps alvo":["Target reps","Reps objetivo"],"ex.: 8-12":["e.g. 8-12","ej.: 8-12"],"Split excluído":["Split deleted","Rutina eliminada"],"Nome do novo split":["New split name","Nombre de la nueva rutina"],"Treino excluído":["Workout deleted","Entreno eliminado"],"Nome do treino (ex.: Push)":["Workout name (e.g. Push)","Nombre del entreno (ej.: Push)"],"Exercício removido":["Exercise removed","Ejercicio quitado"],"Seu nome":["Your name","Tu nombre"],"Trocar foto":["Change photo","Cambiar foto"],"Treinos":["Workouts","Entrenos"],"Sequência":["Streak","Racha"],"Sequência: {} {}. Ver dias treinados":["Streak: {} {}. See training days","Racha: {} {}. Ver días entrenados"],"Painel":["Dashboard","Panel"],"Estatísticas":["Statistics","Estadísticas"],"Medidas":["Measurements","Medidas"],"Calendário":["Calendar","Calendario"],"Biblioteca":["Library","Biblioteca"],"Ver todos":["See all","Ver todos"],"Editar perfil":["Edit profile","Editar perfil"],"Configurações e backup":["Settings and backup","Ajustes y copia"],"Boas-vindas":["Welcome","Bienvenida"],"Vamos montar seu perfil. Os dados ficam só neste celular.":["Let's set up your profile. Data stays on this phone.","Vamos a crear tu perfil. Los datos quedan en este teléfono."],"Atualize seus dados.":["Update your details.","Actualiza tus datos."],"Idioma":["Language","Idioma"],"Nome":["Name","Nombre"],"Idade":["Age","Edad"],"Altura (cm)":["Height (cm)","Altura (cm)"],"Peso (kg)":["Weight (kg)","Peso (kg)"],"ex.: 175":["e.g. 175","ej.: 175"],"ex.: 75,5":["e.g. 75.5","ej.: 75,5"],"Começar":["Get started","Empezar"],"Pular por agora":["Skip for now","Saltar por ahora"],"Informe seu nome.":["Enter your name.","Escribe tu nombre."],"Idade deve ser um número inteiro.":["Age must be a whole number.","La edad debe ser un número entero."],"Altura deve ser em centímetros, ex.: 175.":["Height must be in centimeters, e.g. 175.","La altura debe ser en centímetros, ej.: 175."],"Peso deve ser em kg, ex.: 75,5.":["Weight must be in kg, e.g. 75.5.","El peso debe ser en kg, ej.: 75,5."],"Confira os dados":["Check your details","Revisa los datos"],"Traga seu treino das Notas, do WhatsApp ou de um arquivo.":["Bring your routine from Notes, WhatsApp or a file.","Trae tu rutina de Notas, WhatsApp o un archivo."],"Colar texto":["Paste text","Pegar texto"],"Abrir .txt":["Open .txt","Abrir .txt"],"Segunda - Push Supino reto 3x8-12 Elevação lateral 3x15 Quarta - Pull Puxada alta 3x10":["Monday - Push&#10;Bench press 3x8-12&#10;Lateral raise 3x15&#10;&#10;Wednesday - Pull&#10;Lat pulldown 3x10","Lunes - Push&#10;Press de banca 3x8-12&#10;Elevación lateral 3x15&#10;&#10;Miércoles - Pull&#10;Jalón al pecho 3x10"],"ex.: Meu PPL":["e.g. My PPL","ej.: Mi PPL"],"Usar como split ativo":["Use as active split","Usar como rutina activa"],"Seu treino é foto ou PDF?":["Is your routine a photo or PDF?","¿Tu rutina es foto o PDF?"],"Copie o pedido abaixo, envie a um assistente de IA junto com o arquivo e cole a resposta aqui. Confira a prévia antes de criar.":["Copy the request below, send it to an AI assistant with the file and paste the reply here. Check the preview before creating.","Copia la petición, envíala a un asistente de IA con el archivo y pega la respuesta aquí. Revisa la vista previa antes de crear."],"Copiar pedido":["Copy request","Copiar petición"],"Prévia":["Preview","Vista previa"],"Sem exercícios. Escreva-os nas linhas abaixo deste nome.":["No exercises. Write them on the lines below this name.","Sin ejercicios. Escríbelos en las líneas bajo este nombre."],"Criar split":["Create split","Crear rutina"],"Não consegui colar":["Couldn't paste","No pude pegar"],"Toque e segure no campo \"Treino\" e escolha Colar.":["Press and hold the \"Workout\" field and choose Paste.","Mantén pulsado el campo \"Entreno\" y elige Pegar."],"Transcreva o treino do arquivo que estou enviando para texto simples. Uma linha com o nome de cada sessão (com o dia da semana antes, se houver, ex.: \"Segunda - Push\") e, abaixo, um exercício por linha no formato \"Nome 3x8-12\". Linha em branco entre sessões. Não invente nada e não escreva mais nada além disso.":["Transcribe the routine in the file I'm sending into plain text. One line with each session name (with the weekday first if there is one, e.g. \"Monday - Push\") and below it one exercise per line as \"Name 3x8-12\". A blank line between sessions. Don't invent anything and write nothing else.","Transcribe a texto simple la rutina del archivo que envío. Una línea con el nombre de cada sesión (con el día delante si lo hay, ej.: \"Lunes - Push\") y debajo un ejercicio por línea como \"Nombre 3x8-12\". Línea en blanco entre sesiones. No inventes nada ni escribas nada más."],"Pedido copiado":["Request copied","Petición copiada"],"Cole no assistente e anexe a foto ou o PDF.":["Paste it into the assistant and attach the photo or PDF.","Pégala en el asistente y adjunta la foto o el PDF."],"Copie o pedido":["Copy the request","Copia la petición"],"Não deu para abrir a foto":["Couldn't open the photo","No se pudo abrir la foto"],"Tente outra imagem.":["Try another image.","Prueba otra imagen."],"Arquivo grande demais":["File too large","Archivo demasiado grande"],"Escolha um arquivo de texto só com o treino.":["Pick a text file with just the routine.","Elige un archivo de texto solo con la rutina."],"Peso":["Weight","Peso"],"Repetições":["Reps","Repeticiones"],"Reps":["Reps","Reps"],"Excluir treino":["Delete workout","Eliminar entreno"],"Treino excluído do histórico":["Workout removed from history","Entreno borrado del historial"],"Histórico":["History","Historial"],"Ainda sem dados":["No data yet","Aún sin datos"],"Esta semana":["This week","Esta semana"],"Últimas 8 semanas":["Last 8 weeks","Últimas 8 semanas"],"Tempo total":["Total time","Tiempo total"],"Volume total":["Total volume","Volumen total"],"Média por treino":["Average per workout","Media por entreno"],"Dias em sequência":["Day streak","Días seguidos"],"Estagnação":["Plateaus","Estancamiento"],"Sem evolução há {} semanas. {}":["No progress for {} weeks. {}","Sin progreso hace {} semanas. {}"],"Séries nos últimos 30 dias":["Sets in the last 30 days","Series en los últimos 30 días"],"Peso corporal (kg)":["Body weight (kg)","Peso corporal (kg)"],"Peso corporal":["Body weight","Peso corporal"],"Cintura (cm)":["Waist (cm)","Cintura (cm)"],"Peito (cm)":["Chest (cm)","Pecho (cm)"],"Braço (cm)":["Arm (cm)","Brazo (cm)"],"Coxa (cm)":["Thigh (cm)","Muslo (cm)"],"Sem registro":["No record","Sin registro"],"{} kg desde {}":["{} kg since {}","{} kg desde {}"],"+ Registrar":["+ Log","+ Registrar"],"O gráfico aparece com registros em dois dias diferentes.":["The chart appears after entries on two different days.","El gráfico aparece con registros de dos días distintos."],"Peso de hoje (kg)":["Today's weight (kg)","Peso de hoy (kg)"],"Confira o peso":["Check the weight","Revisa el peso"],"Informe em kg, ex.: 75,5.":["Enter it in kg, e.g. 75.5.","Escríbelo en kg, ej.: 75,5."],"Confira as medidas":["Check the measurements","Revisa las medidas"],"Preencha ao menos um campo com números maiores que zero. Peso em kg, ex.: 75,5.":["Fill at least one field with a number above zero. Weight in kg, e.g. 75.5.","Rellena al menos un campo con un número mayor que cero. Peso en kg, ej.: 75,5."],"Registro excluído":["Entry deleted","Registro eliminado"],"Novo registro":["New entry","Nuevo registro"],"Salvar medidas":["Save measurements","Guardar medidas"],"Registros":["Entries","Registros"],"Excluir registro":["Delete entry","Eliminar registro"],"Nenhuma medida ainda":["No measurements yet","Aún sin medidas"],"Mês anterior":["Previous month","Mes anterior"],"Próximo mês":["Next month","Mes siguiente"],"Sem treino neste dia":["No workout on this day","Sin entreno este día"],"em sequência · {} dias treinados no total":["in a row · {} training days in total","seguidos · {} días entrenados en total"],"em sequência":["in a row","seguidos"],"{} dias treinados no total":["{} training days in total","{} días entrenados en total"],"Sem registros":["No records","Sin registros"],"recorde {} kg":["record {} kg","récord {} kg"],"Nenhum exercício":["No exercises","Ningún ejercicio"],"Ainda sem dados para este exercício":["No data for this exercise yet","Aún sin datos de este ejercicio"],"Maior carga por treino (kg)":["Heaviest weight per workout (kg)","Carga máxima por entreno (kg)"],"Máximo de reps por treino":["Most reps per workout","Máximo de reps por entreno"],"Recordes pessoais":["Personal records","Récords personales"],"Maior carga":["Heaviest weight","Carga máxima"],"1RM estimado (fórmula de Epley)":["Estimated 1RM (Epley formula)","1RM estimado (fórmula de Epley)"],"Série com mais volume":["Highest-volume set","Serie con más volumen"],"Mais repetições":["Most reps","Más repeticiones"],"Evolução de {} para {}":["Progress from {} to {}","Evolución de {} a {}"],"Configurações":["Settings","Ajustes"],"Tema":["Theme","Tema"],"Estilo de animação":["Animation style","Estilo de animación"],"Muda as transições e o efeito ao marcar uma série. Toque para ver.":["Changes transitions and the effect when you check a set. Tap to preview.","Cambia las transiciones y el efecto al marcar una serie. Toca para ver."],"As animações estão desligadas; ligue no cartão Animações.":["Animations are off; turn them on in the Animations card.","Las animaciones están desactivadas; actívalas en la tarjeta Animaciones."],"Segundos entre séries (0 desliga)":["Seconds between sets (0 turns off)","Segundos entre series (0 desactiva)"],"Manter a tela ligada durante o treino":["Keep the screen on during workouts","Mantener la pantalla encendida al entrenar"],"Animações":["Animations","Animaciones"],"Desligadas":["Off","Desactivadas"],"Ligadas":["On","Activadas"],"(seguindo o celular)":["(following the phone)","(según el teléfono)"],"Desligadas.":["Off.","Desactivadas."],"Ligadas.":["On.","Activadas."],"Desligadas (seguindo o celular).":["Off (following the phone).","Desactivadas (según el teléfono)."],"Ligadas (seguindo o celular).":["On (following the phone).","Activadas (según el teléfono)."],"Desligadas (seguindo o celular). O celular pede para reduzir.":["Off (following the phone). The phone asks to reduce motion.","Desactivadas (según el teléfono). El teléfono pide reducirlas."],"Desligadas. O celular pede para reduzir.":["Off. The phone asks to reduce motion.","Desactivadas. El teléfono pide reducirlas."],"Ligadas. O celular pede para reduzir.":["On. The phone asks to reduce motion.","Activadas. El teléfono pide reducirlas."],"Ligar animações":["Turn animations on","Activar animaciones"],"Desligar animações":["Turn animations off","Desactivar animaciones"],"Aquecimento":["Warm-up","Calentamiento"],"Gerar ao iniciar o treino":["Add when a workout starts","Generar al empezar el entreno"],"1º exercício":["1st exercise","1er ejercicio"],"Todos os exercícios":["All exercises","Todos los ejercicios"],"Modelos":["Presets","Modelos"],"Curto":["Short","Corto"],"Padrão":["Standard","Estándar"],"Completo":["Full","Completo"],"Porcentagem da carga":["Percent of load","Porcentaje de la carga"],"Remover série":["Remove set","Quitar serie"],"+ Série de aquecimento":["+ Warm-up set","+ Serie de calentamiento"],"A porcentagem é sobre a carga de trabalho. 0% é a barra vazia.":["The percentage is of your working weight. 0% is the empty bar.","El porcentaje es sobre la carga de trabajo. 0% es la barra vacía."],"Durante o treino":["During the workout","Durante el entreno"],"Modo fantasma: comparar com a última vez":["Ghost mode: compare with last time","Modo fantasma: comparar con la última vez"],"Perguntar as reps na reserva após cada série":["Ask reps in reserve after each set","Preguntar reps en reserva tras cada serie"],"Semana leve":["Deload week","Semana de descarga"],"Ligada até {}.":["On until {}.","Activa hasta {}."],"7 dias com menos séries e cerca de 10% menos carga.":["7 days with fewer sets and about 10% less weight.","7 días con menos series y un 10% menos de carga."],"Encerrar":["End","Terminar"],"Começar agora":["Start now","Empezar ahora"],"Progressão":["Progression","Progresión"],"Quanto sugerir a mais, em kg (0 desliga)":["How much to suggest adding, in kg (0 turns off)","Cuánto sugerir de más, en kg (0 desactiva)"],"A sugestão aparece em exercícios com reps alvo definidas (Splits → Editar).":["Suggestions appear on exercises with target reps (Splits → Edit).","La sugerencia aparece en ejercicios con reps objetivo (Rutinas → Editar)."],"Instalar como app":["Install as an app","Instalar como app"],"Passo a passo para Chrome, Firefox, Brave e Safari.":["Steps for Chrome, Firefox, Brave and Safari.","Paso a paso para Chrome, Firefox, Brave y Safari."],"Ver tutorial":["See tutorial","Ver tutorial"],"Exportar backup":["Export backup","Exportar copia"],"Seus dados ficam só neste celular. Limpar os dados do Chrome ou do app apaga tudo, então guarde um backup de vez em quando.":["Your data stays on this phone. Clearing Chrome or app data erases it, so save a backup now and then.","Tus datos quedan en este teléfono. Borrar los datos de Chrome o de la app lo elimina todo, así que guarda una copia de vez en cuando."],"Baixar backup":["Download backup","Descargar copia"],"Copiar backup como texto":["Copy backup as text","Copiar copia como texto"],"Baixar planilha (CSV)":["Download spreadsheet (CSV)","Descargar hoja (CSV)"],"Substitui os dados atuais pelos do backup.":["Replaces current data with the backup.","Sustituye los datos actuales por los de la copia."],"Escolher arquivo":["Choose file","Elegir archivo"],"ou cole o texto do backup aqui":["or paste the backup text here","o pega aquí el texto de la copia"],"Importar texto colado":["Import pasted text","Importar texto pegado"],"Carga · versão {}":["Carga · version {}","Carga · versión {}"],"versão {}":["version {}","versión {}"],"Copiado":["Copied","Copiado"],"Cole numa nota ou mensagem para você mesmo.":["Paste it into a note or a message to yourself.","Pégalo en una nota o mensaje para ti."],"Backup inválido":["Invalid backup","Copia no válida"],"O conteúdo não é um backup deste app.":["This is not a backup from this app.","El contenido no es una copia de esta app."],"Importar backup?":["Import backup?","¿Importar copia?"],"Os dados atuais serão substituídos ({} treinos no backup).":["Current data will be replaced ({} workouts in the backup).","Se sustituirán los datos actuales ({} entrenos en la copia)."],"Buscar exercício":["Search exercises","Buscar ejercicio"],"Todos":["All","Todos"],"Nenhum exercício encontrado":["No exercise found","No se encontró ningún ejercicio"],"Adicionar exercício":["Add exercise","Añadir ejercicio"],"Adicionar ao split":["Add to split","Añadir a la rutina"],"Adicionar ao treino":["Add to workout","Añadir al entreno"],"Adicionar ao treino atual":["Add to current workout","Añadir al entreno actual"],"Principal":["Main","Principal"],"Auxiliares":["Supporting","Auxiliares"],"Equipamento":["Equipment","Equipo"],"Orientação geral. Se sentir dor, pare e procure um profissional.":["General guidance. If you feel pain, stop and see a professional.","Orientación general. Si sientes dolor, para y consulta a un profesional."],"Ver meu histórico":["See my history","Ver mi historial"],"Máquina":["Machine","Máquina"],"Cabo":["Cable","Polea"],"Halteres":["Dumbbells","Mancuernas"],"Peso do corpo":["Bodyweight","Peso corporal"],"Barra":["Barbell","Barra"],"Livre":["Free weights","Libre"],"Data":["Date","Fecha"],"Exercício":["Exercise","Ejercicio"],"Carga (kg)":["Weight (kg)","Carga (kg)"],"Reps na reserva":["Reps in reserve","Reps en reserva"],"Amanhã":["Tomorrow","Mañana"],"Segunda":["Monday","Lunes"],"Terça":["Tuesday","Martes"],"Quarta":["Wednesday","Miércoles"],"Quinta":["Thursday","Jueves"],"Sexta":["Friday","Viernes"],"Sábado":["Saturday","Sábado"],"Domingo":["Sunday","Domingo"],"Na próxima {}":["Next {}","El próximo {}"],"Na próxima {}-feira":["Next {}","El próximo {}"],"FEITO HOJE ✓":["DONE TODAY ✓","HECHO HOY ✓"],"baleia-azul":["blue whale","ballena azul"],"baleias-azuis":["blue whales","ballenas azules"],"boi":["ox","buey"],"bois":["oxen","bueyes"],"{}× {}":["{}× {}","{}× {}"],"SEU NAVEGADOR":["YOUR BROWSER","TU NAVEGADOR"],"ATIVO":["ACTIVE","ACTIVA"],"{} baleias-azuis":["{} blue whales","{} ballenas azules"],"{} baleia-azul":["{} blue whale","{} ballena azul"],"{} baleias jubarte":["{} humpback whales","{} ballenas jorobadas"],"{} baleia jubarte":["{} humpback whale","{} ballena jorobada"],"{} ônibus":["{} buses","{} autobuses"],"{} elefantes":["{} elephants","{} elefantes"],"{} elefante":["{} elephant","{} elefante"],"{} carros populares":["{} compact cars","{} coches compactos"],"{} carro popular":["{} compact car","{} coche compacto"],"{} bois":["{} oxen","{} bueyes"],"{} boi":["{} ox","{} buey"],"{} motos":["{} motorbikes","{} motos"],"{} moto":["{} motorbike","{} moto"],"{} pessoas adultas":["{} adults","{} personas adultas"],"{} pessoa adulta":["{} adult","{} persona adulta"],"3 ou mais":["3 or more","3 o más"],"{}: ainda não treinado":["{}: not trained yet","{}: aún sin entrenar"],"{}: treinado hoje":["{}: trained today","{}: entrenado hoy"],"{}: treinado ontem":["{}: trained yesterday","{}: entrenado ayer"],"{}: treinado há {} dias":["{}: trained {} days ago","{}: entrenado hace {} días"],"Peso corporal: {}":["Body weight: {}","Peso corporal: {}"],"Cintura: {}":["Waist: {}","Cintura: {}"],"Peito: {}":["Chest: {}","Pecho: {}"],"Braço: {}":["Arm: {}","Brazo: {}"],"Coxa: {}":["Thigh: {}","Muslo: {}"],"Supino reto barra":["Barbell Bench Press","Press de banca con barra"],"Supino reto com halteres":["Dumbbell Bench Press","Press de banca con mancuernas"],"Supino reto máquina":["Machine Chest Press","Press de pecho en máquina"],"Supino inclinado barra":["Incline Barbell Bench Press","Press inclinado con barra"],"Supino inclinado com halteres":["Incline Dumbbell Press","Press inclinado con mancuernas"],"Supino inclinado máquina":["Incline Machine Press","Press inclinado en máquina"],"Crucifixo / Peck Deck":["Pec Deck Fly","Aperturas en peck deck"],"Crucifixo com halteres":["Dumbbell Fly","Aperturas con mancuernas"],"Cross over":["Cable Crossover","Cruce de poleas"],"Flexão de braço":["Push-up","Flexión de brazos"],"Desenvolvimento militar":["Overhead Press","Press militar"],"Desenvolvimento com halteres":["Dumbbell Shoulder Press","Press de hombros con mancuernas"],"Desenvolvimento máquina":["Machine Shoulder Press","Press de hombros en máquina"],"Arnold press":["Arnold Press","Press Arnold"],"Elevação lateral":["Lateral Raise","Elevación lateral"],"Elevação lateral com halteres":["Dumbbell Lateral Raise","Elevación lateral con mancuernas"],"Elevação frontal":["Front Raise","Elevación frontal"],"Crucifixo inverso / Reverse Peck Deck":["Reverse Pec Deck","Peck deck invertido"],"Face pull":["Face Pull","Face pull"],"Remada alta":["Upright Row","Remo al mentón"],"Puxada alta":["Lat Pulldown","Jalón al pecho"],"Puxada triângulo":["Close-Grip Lat Pulldown","Jalón con triángulo"],"Barra fixa":["Pull-up","Dominadas"],"Remada curvada":["Bent-Over Row","Remo con barra inclinado"],"Remada baixa triângulo":["Seated Cable Row","Remo sentado en polea"],"Remada com apoio no peito":["Chest-Supported Row","Remo con apoyo en el pecho"],"Remada máquina":["Machine Row","Remo en máquina"],"Remada unilateral serrote":["One-Arm Dumbbell Row","Remo con mancuerna a una mano"],"Pull over na polia":["Straight-Arm Pulldown","Pullover en polea"],"Encolhimento com halteres":["Dumbbell Shrug","Encogimiento con mancuernas"],"Extensão lombar":["Back Extension","Extensión lumbar"],"Rosca direta":["Barbell Curl","Curl con barra"],"Rosca alternada":["Alternating Dumbbell Curl","Curl alterno con mancuernas"],"Rosca martelo":["Hammer Curl","Curl martillo"],"Rosca inclinada com halteres (45°)":["Incline Dumbbell Curl","Curl inclinado con mancuernas"],"Preacher Curl":["Preacher Curl","Curl en banco Scott"],"Rosca na polia":["Cable Curl","Curl en polea"],"Tríceps pulley":["Triceps Pushdown","Extensión de tríceps en polea"],"Tríceps francês na polia":["Overhead Cable Extension","Extensión sobre la cabeza en polea"],"Tríceps testa":["Skull Crusher","Press francés tumbado"],"Supino fechado":["Close-Grip Bench Press","Press cerrado"],"Mergulho nas paralelas":["Dip","Fondos en paralelas"],"Rosca inversa":["Reverse Curl","Curl invertido"],"Rosca punho":["Wrist Curl","Curl de muñeca"],"Agachamento livre":["Barbell Back Squat","Sentadilla con barra"],"Agachamento Smith":["Smith Machine Squat","Sentadilla en máquina Smith"],"Hack":["Hack Squat","Sentadilla hack"],"Leg Press":["Leg Press","Prensa de piernas"],"Agachamento búlgaro":["Bulgarian Split Squat","Sentadilla búlgara"],"Afundo":["Lunge","Zancada"],"Cadeira extensora":["Leg Extension","Extensión de piernas"],"Cadeira flexora":["Seated Leg Curl","Curl femoral sentado"],"Mesa flexora":["Lying Leg Curl","Curl femoral tumbado"],"Stiff (RDL)":["Romanian Deadlift","Peso muerto rumano"],"Levantamento terra":["Deadlift","Peso muerto"],"Hip Thrust":["Hip Thrust","Hip thrust"],"Elevação pélvica":["Glute Bridge","Puente de glúteos"],"Coice na polia":["Cable Kickback","Patada de glúteo en polea"],"Cadeira abdutora":["Hip Abduction Machine","Abductores en máquina"],"Cadeira adutora":["Hip Adduction Machine","Aductores en máquina"],"Panturrilha sentada":["Seated Calf Raise","Elevación de gemelos sentado"],"Abdominal na polia":["Cable Crunch","Crunch en polea"],"Abdominal supra":["Crunch","Crunch abdominal"],"Abdominal infra":["Lying Leg Raise","Elevación de piernas tumbado"],"Prancha":["Plank","Plancha"],"Abdominal russo":["Russian Twist","Giro ruso"]};
+/* ---------- idiomas: o app é escrito em português; o texto que vai para a tela passa pelo dicionário ---------- */
+const LANGS={pt:'Português',en:'English',es:'Español'},LOCALES={pt:'pt-BR',en:'en-US',es:'es-ES'};
+const LANG=(()=>{try{const l=JSON.parse(localStorage.getItem('carga.v1')).lang;return Object.hasOwn(LANGS,l)?l:'pt'}catch(e){return'pt'}})();
+const LANGI=['pt','en','es'].indexOf(LANG),LOCALE=LOCALES[LANG];
+let PATTERNS=null;
+const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function lookup(t,depth){
+  if(Object.hasOwn(DICT,t))return DICT[t][LANGI-1];
+  if(depth>3)return null;
+  PATTERNS=PATTERNS||Object.keys(DICT).filter(k=>k.includes('{}')).sort((a,b)=>b.replace(/\{\}/g,'').length-a.replace(/\{\}/g,'').length)
+    .map(k=>[new RegExp('^'+k.split('{}').map(reEsc).join('(.+?)')+'$','s'),k]);
+  const run=list=>{for(const [re,k] of list){const m=t.match(re);if(!m)continue;let i=1;return DICT[k][LANGI-1].replace(/\{\}/g,()=>trIn(m[i++],depth+1))}return null};
+  /* primeiro os modelos que já têm " · ", depois cada parte separada, por último os demais */
+  const dot=t.includes(' · ');
+  if(dot){const r=run(PATTERNS.filter(x=>x[1].includes(' · ')||x[1].includes('· ')));if(r!=null)return r;return t.split(' · ').map(p=>trIn(p,depth+1)).join(' · ')}
+  const r=run(PATTERNS);if(r!=null)return r;
+  if(t.includes(', '))  {const p=t.split(', ');if(p.every(x=>Object.hasOwn(DICT,x)))return p.map(x=>DICT[x][LANGI-1]).join(', ')}
+  return null;
+}
+function trIn(text,depth){
+  const t=text.trim();if(!t)return text;
+  const r=lookup(t.replace(/\s+/g,' '),depth);
+  return r==null?text:text.replace(t,()=>r);
+}
+const tr=text=>LANG==='pt'?text:trIn(String(text),0);
+const ATTRS=['placeholder','aria-label','title'];
+function translateNode(n){
+  if(n.nodeType===3){
+    const p=n.parentElement;if(!p||p.closest('textarea,script,style,[translate=no]'))return;
+    const v=tr(n.data);if(v!==n.data)n.data=v;return;
+  }
+  if(n.nodeType!==1||n.matches('script,style,[translate=no]'))return;
+  for(const a of ATTRS){const x=n.getAttribute(a);if(x){const v=tr(x);if(v!==x)n.setAttribute(a,v)}}
+  if(n.tagName!=='TEXTAREA')n.childNodes.forEach(translateNode);
+}
+function startI18n(){
+  document.documentElement.lang=LOCALE;
+  if(LANG==='pt')return;
+  translateNode(document.body);
+  new MutationObserver(list=>list.forEach(m=>{
+    if(m.type==='childList')m.addedNodes.forEach(translateNode);
+    else if(m.type==='characterData')translateNode(m.target);
+    else{const x=m.target.getAttribute(m.attributeName);if(x){const v=tr(x);if(v!==x)m.target.setAttribute(m.attributeName,v)}}
+  })).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+}
+const langChips=()=>`<div class="chips" translate="no">${Object.entries(LANGS).map(([k,n])=>btn('setlang',n,LANG===k?'pri':'',`data-id="${k}" aria-pressed="${LANG===k}"`)).join('')}</div>`;
+const langCard=()=>`<div class="card"><h2>Idioma</h2>${langChips()}</div>`;
+
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s).trim().toLowerCase().replace(/\s+/g,' ');
 const num=v=>{const n=parseFloat(String(v).replace(',','.'));return isFinite(n)&&n>=0?n:null};
-const fmt=n=>n==null?'–':String(Math.round(n*100)/100).replace('.',',');
-const day=t=>new Date(t).toLocaleDateString('pt-BR',{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit'});
+const fmt=n=>{if(n==null)return'–';const t=String(Math.round(n*100)/100);return LANG==='en'?t:t.replace('.',',')};
+const day=t=>new Date(t).toLocaleDateString(LOCALE,{weekday:'short',day:'2-digit',month:'2-digit',year:'2-digit'});
 
 const PLACEHOLDER='meu';
 function seed(){
@@ -217,7 +270,7 @@ let S=seed();
 try{const o=JSON.parse(localStorage.getItem(KEY));if(valid(o))S=Object.assign(seed(),o)}catch(e){}
 let V={tab:'home'};
 const ROOTS=['home','train','importer','profile'];
-const VERSION='0.15';
+const VERSION='0.16';
 /* movimento: segue o celular, a menos que a pessoa escolha no app (S.motion: 'on' ou 'off') */
 const reduceQ=matchMedia('(prefers-reduced-motion:reduce)');
 const calm={get matches(){return S.motion==='off'||(S.motion!=='on'&&reduceQ.matches)}};
@@ -339,7 +392,7 @@ async function start(dayId){
   const s=split(),d=dayId?s.days.find(d=>d.id===dayId):{id:null,name:'Treino livre',ex:[]};if(!d)return;
   S.draft={date:Date.now(),splitId:dayId?s.id:null,splitName:dayId?s.name:'',dayId:d.id,dayName:d.name,
     deload:inDeload(),ex:d.ex.map(e=>{const n=inDeload()?Math.max(1,Math.ceil(e.sets*2/3)):e.sets;return{rid:e.id,name:e.name,reps:e.reps,n,sets:mkSets(e.name,n)}})};
-  const f=S.draft.ex[0];if(S.autoWarm&&f){const w=warmSets(workWeight(f));if(w.length)f.warm=w}
+  if(S.autoWarm)(S.warmAll?S.draft.ex:S.draft.ex.slice(0,1)).forEach(f=>{const w=warmSets(workWeight(f),f.name);if(w.length)f.warm=w});
   save();go('session');
 }
 async function finish(){
@@ -402,7 +455,7 @@ const GUESS=[
   [/remada|puxada|pulldown|pull[- ]?up|barra fixa|serrote|pull ?over|encolhimento|row|costas|graviton/,'Costas'],
   [/supino|crucifixo|peck|cross ?over|flex[ãa]o|chest|voador|peito/,'Peito']
 ];
-const muscleOf=name=>{const n=norm(name);return S.muscles[n]||GUESS.find(([re])=>re.test(n))?.[1]||'Outros'};
+const muscleOf=name=>{const n=norm(name),k=norm(libFind(name)?.[0]??name);return S.muscles[n]||GUESS.find(([re])=>re.test(k))?.[1]||'Outros'};
 function weekMuscles(back){
   const start=shift(weekStart(Date.now()),-7*back).getTime(),m={};
   S.sessions.filter(s=>weekStart(s.date).getTime()===start).forEach(s=>s.ex.forEach(e=>{const k=muscleOf(e.name);m[k]=(m[k]||0)+e.sets.length}));
@@ -423,13 +476,25 @@ function workWeight(e){
   const typed=num(e.sets[0]?.w);if(typed)return typed;
   const l=last(e.name),w=l?Math.max(...l.sets.map(t=>t.w||0)):0;return lightNow()?lighter(w):suggestion(e)?.w||w;
 }
-function warmSets(w){
-  const out=[];
-  for(const [pct,r] of [[.5,10],[.7,6],[.85,3]]){
-    const v=Math.round(w*pct/2.5)*2.5;
+const WARM_PRESETS={curto:['Curto',[[50,8],[75,4]]],padrao:['Padrão',[[50,10],[70,6],[85,3]]],completo:['Completo',[[0,10],[40,8],[60,5],[80,3]]]};
+const warmSteps=()=>Array.isArray(S.warmSteps)&&S.warmSteps.length?S.warmSteps:WARM_PRESETS.padrao[1];
+const warmScope=()=>!S.autoWarm?'off':S.warmAll?'all':'first';
+/* 0% = só a barra */
+function warmSets(w,name){
+  const out=[],bar=name&&usesBar(name)?S.bar||20:0;
+  for(const [pct,r] of [...warmSteps()].sort((a,b)=>a[0]-b[0])){
+    const v=pct?Math.max(bar,Math.round(w*pct/100/2.5)*2.5):bar;
     if(v>0&&v<w&&!out.some(x=>x.w===v))out.push({w:v,r,ok:false});
   }
   return out;
+}
+function warmCard(){
+  const chips=(a,list,on)=>`<div class="chips">${list.map(([k,n])=>btn(a,n,on===k?'pri':'',`data-id="${k}" aria-pressed="${on===k}"`)).join('')}</div>`;
+  const steps=warmSteps(),preset=Object.keys(WARM_PRESETS).find(k=>JSON.stringify(WARM_PRESETS[k][1])===JSON.stringify(steps));
+  return `<div class="card"><h2>Aquecimento</h2><div class="mut">Gerar ao iniciar o treino</div>${chips('wscope',[['off','Desligado'],['first','1º exercício'],['all','Todos os exercícios']],warmScope())}
+  <div class="mut" style="margin-top:12px">Modelos</div>${chips('wpreset',Object.entries(WARM_PRESETS).map(([k,[n]])=>[k,n]),preset)}
+  ${steps.map(([pct,r],i)=>`<div class="wstep"><input inputmode="numeric" data-wstep="${i}" data-k="0" value="${esc(pct)}" aria-label="Porcentagem da carga"><span class="mut">% ×</span><input inputmode="numeric" data-wstep="${i}" data-k="1" value="${esc(r)}" aria-label="Repetições"><span class="mut">reps</span>${btn('wstepdel',ic('x'),'del',`data-i="${i}"${steps.length>1?'':' disabled'}`,'Remover série')}</div>`).join('')}
+  ${steps.length<6?btn('wstepadd','+ Série de aquecimento','wide'):''}<div class="mut" style="margin-top:8px">A porcentagem é sobre a carga de trabalho. 0% é a barra vazia.</div></div>`;
 }
 function warmBlock(e,i){
   if(!e.warm?.length)return btn('warm','+ Aquecimento','link',`data-i="${i}"`);
@@ -443,7 +508,7 @@ function drawCard(s){
   const prs=prsOf(s.ex,S.sessions.filter(x=>x.date<s.date));
   const font=(px,wt=400)=>g.font=`${wt} ${px}px system-ui,Roboto,sans-serif`;
   const fit=(t,max)=>{if(g.measureText(t).width<=max)return t;while(t&&g.measureText(t+'…').width>max)t=t.slice(0,-1);return t+'…'};
-  const write=(t,x,y,color,px,wt,max=920,align='left')=>{font(px,wt);g.fillStyle=color;g.textAlign=align;g.fillText(fit(String(t),max),x,y)};
+  const write=(t,x,y,color,px,wt,max=920,align='left')=>{font(px,wt);g.fillStyle=color;g.textAlign=align;g.fillText(fit(tr(String(t)),max),x,y)};
   const box=(x,y,w,h,r,color)=>{g.fillStyle=color;g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.fill()};
   box(0,0,1080,1350,1,css('--bg'));
   g.strokeStyle=css('--txt');g.lineWidth=12;g.lineCap='round';g.beginPath();g.arc(112,112,31,Math.PI*.25,Math.PI*1.75);g.stroke();
@@ -481,7 +546,7 @@ const inDeload=()=>S.deloadUntil>Date.now();
 /* durante um treino vale o que foi decidido quando ele começou */
 const lightNow=()=>S.draft?!!S.draft.deload:inDeload();
 const lighter=w=>Math.round(w*.9/2.5)*2.5||w;
-const shortDate=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+const shortDate=t=>new Date(t).toLocaleDateString(LOCALE,{day:'2-digit',month:'2-digit'});
 function tired(){
   const recent=exNames().filter(n=>{const l=last(n);return l&&Date.now()-l.date<21*864e5});
   const stalled=recent.filter(stall).length;
@@ -540,7 +605,7 @@ function milestoneCard(){
 const REGIONS={chestUp:'Peitoral superior',chest:'Peitoral médio e inferior',deltF:'Ombro anterior',deltS:'Ombro lateral',deltR:'Ombro posterior',traps:'Trapézio',upperBack:'Meio das costas',lats:'Dorsais',lowBack:'Lombar',biceps:'Bíceps',triceps:'Tríceps',forearm:'Antebraço',abs:'Abdômen',obliques:'Oblíquos',glutes:'Glúteos',quads:'Quadríceps',adductors:'Adutores',hams:'Posterior de coxa',calves:'Panturrilha'};
 /* [regiões principais, regiões auxiliares] a partir do músculo do exercício (respeita a correção manual) e do nome */
 function regionsOf(name){
-  const n=norm(name),has=re=>re.test(n);
+  const n=norm(libFind(name)?.[0]??name),has=re=>re.test(n);
   switch(muscleOf(name)){
     case 'Peito':return [[has(/inclinad|incline/)?'chestUp':'chest'],[has(/inclinad|incline/)?'chest':'chestUp','deltF',...(has(/crucifixo|peck|cross|voador/)?[]:['triceps'])]];
     case 'Ombros':
@@ -631,6 +696,219 @@ function bodyMap(data,mode,sel){
   };
   return `<div class="bodies">${draw('front','Frente')}${draw('back','Costas')}</div>`;
 }
+/* ---------- biblioteca de exercícios: [pt, en, es, passos pt, passos en, passos es] ---------- */
+const LIB=[["Supino reto barra","Barbell Bench Press","Press de banca con barra",["Deite com os olhos sob a barra, escápulas juntas e pés firmes","Desça até o meio do peito, cotovelos a cerca de 45°","Empurre até estender os braços sem soltar as escápulas"],
+["Lie with eyes under the bar, shoulder blades pinched, feet planted","Lower to mid-chest with elbows at about 45°","Press to full extension keeping shoulder blades back"],
+["Acuéstate con los ojos bajo la barra, escápulas juntas y pies firmes","Baja hasta la mitad del pecho, codos a unos 45°","Empuja hasta estirar los brazos sin soltar las escápulas"]],
+["Supino reto com halteres","Dumbbell Bench Press","Press de banca con mancuernas",["Deite com os halteres na linha do peito, escápulas juntas","Desça até os halteres chegarem ao lado do peito","Empurre para cima aproximando um pouco os halteres"],
+["Lie with dumbbells at chest level, shoulder blades pinched","Lower until the dumbbells are beside your chest","Press up, bringing them slightly together"],
+["Acuéstate con las mancuernas a la altura del pecho, escápulas juntas","Baja hasta que queden a los lados del pecho","Empuja acercándolas un poco"]],
+["Supino reto máquina","Machine Chest Press","Press de pecho en máquina",["Ajuste o banco para as pegadas ficarem na linha do meio do peito","Empurre sem tirar as costas do encosto","Volte devagar até sentir o peito alongar"],
+["Set the seat so the handles line up with mid-chest","Press without lifting your back off the pad","Return slowly until the chest stretches"],
+["Ajusta el asiento para que los agarres queden a media altura del pecho","Empuja sin despegar la espalda del respaldo","Vuelve despacio hasta sentir el estiramiento"]],
+["Supino inclinado barra","Incline Barbell Bench Press","Press inclinado con barra",["Use banco entre 30° e 45° e pegada um pouco além dos ombros","Desça a barra até a parte alta do peito","Empurre em linha reta sem arquear demais"],
+["Use a 30–45° bench, grip just wider than shoulders","Lower the bar to the upper chest","Press straight up without over-arching"],
+["Usa un banco de 30° a 45° y agarre algo más ancho que los hombros","Baja la barra a la parte alta del pecho","Empuja en línea recta sin arquear demasiado"]],
+["Supino inclinado com halteres","Incline Dumbbell Press","Press inclinado con mancuernas",["Banco a cerca de 30°, halteres na altura do peito","Desça com controle até alongar o peito","Empurre para cima sem bater os halteres"],
+["Bench at about 30°, dumbbells at chest height","Lower under control until the chest stretches","Press up without clanging the dumbbells"],
+["Banco a unos 30°, mancuernas a la altura del pecho","Baja con control hasta estirar el pecho","Empuja sin chocar las mancuernas"]],
+["Supino inclinado máquina","Incline Machine Press","Press inclinado en máquina",["Ajuste o assento para as pegadas começarem na altura do peito alto","Empurre mantendo as escápulas apoiadas","Volte devagar sem deixar as placas baterem"],
+["Set the seat so the handles start at upper-chest height","Press keeping shoulder blades on the pad","Return slowly without slamming the stack"],
+["Ajusta el asiento para que los agarres empiecen en el pecho alto","Empuja con las escápulas apoyadas","Vuelve despacio sin golpear las placas"]],
+["Crucifixo / Peck Deck","Pec Deck Fly","Aperturas en peck deck",["Sente com as costas apoiadas e cotovelos levemente dobrados","Feche os braços à frente do peito e segure um instante","Abra devagar até onde o ombro ficar confortável"],
+["Sit with your back supported and elbows slightly bent","Bring arms together in front of the chest and pause","Open slowly only as far as the shoulders are comfortable"],
+["Siéntate con la espalda apoyada y codos algo flexionados","Junta los brazos frente al pecho y haz una pausa","Abre despacio hasta donde el hombro esté cómodo"]],
+["Crucifixo com halteres","Dumbbell Fly","Aperturas con mancuernas",["Deite com os halteres acima do peito, cotovelos levemente dobrados","Abra os braços em arco até alongar o peito","Volte pelo mesmo arco sem esticar os cotovelos"],
+["Lie with dumbbells above the chest, elbows slightly bent","Open in an arc until the chest stretches","Return along the same arc without locking the elbows"],
+["Acuéstate con las mancuernas sobre el pecho, codos algo flexionados","Abre en arco hasta estirar el pecho","Vuelve por el mismo arco sin estirar los codos"]],
+["Cross over","Cable Crossover","Cruce de poleas",["Fique entre as polias, um pé à frente e tronco um pouco inclinado","Junte as mãos à frente num arco, cotovelos semiflexionados","Volte devagar sem deixar o ombro ir para trás demais"],
+["Stand between the pulleys, one foot forward, torso slightly leaned","Sweep your hands together in an arc with soft elbows","Return slowly without letting the shoulders go too far back"],
+["Colócate entre las poleas, un pie adelante y torso algo inclinado","Junta las manos en arco con codos semiflexionados","Vuelve despacio sin llevar el hombro muy atrás"]],
+["Flexão de braço","Push-up","Flexión de brazos",["Mãos um pouco além dos ombros, corpo reto da cabeça aos pés","Desça o peito até perto do chão","Empurre o chão sem deixar o quadril cair"],
+["Hands just wider than shoulders, body straight from head to heels","Lower your chest close to the floor","Push away without letting your hips sag"],
+["Manos algo más anchas que los hombros, cuerpo recto","Baja el pecho hasta cerca del suelo","Empuja sin dejar caer la cadera"]],
+["Desenvolvimento militar","Overhead Press","Press militar",["Segure a barra na altura da clavícula, glúteos e abdômen firmes","Empurre acima da cabeça, passando o rosto perto da barra","Desça com controle até a clavícula"],
+["Hold the bar at collarbone height, glutes and abs tight","Press overhead, keeping the bar close to your face","Lower under control to the collarbone"],
+["Sujeta la barra a la altura de la clavícula, glúteos y abdomen firmes","Empuja por encima de la cabeza cerca del rostro","Baja con control hasta la clavícula"]],
+["Desenvolvimento com halteres","Dumbbell Shoulder Press","Press de hombros con mancuernas",["Sente com apoio, halteres na altura das orelhas","Empurre para cima sem arquear a lombar","Desça até os cotovelos ficarem um pouco abaixo dos ombros"],
+["Sit with back support, dumbbells at ear height","Press up without arching your lower back","Lower until elbows are just below the shoulders"],
+["Siéntate con apoyo, mancuernas a la altura de las orejas","Empuja sin arquear la zona lumbar","Baja hasta que los codos queden bajo los hombros"]],
+["Desenvolvimento máquina","Machine Shoulder Press","Press de hombros en máquina",["Ajuste o assento para as pegadas ficarem na altura dos ombros","Empurre sem encolher o pescoço","Volte devagar até perto do início"],
+["Set the seat so handles are at shoulder height","Press without shrugging","Return slowly to near the start"],
+["Ajusta el asiento con los agarres a la altura de los hombros","Empuja sin encoger el cuello","Vuelve despacio casi al inicio"]],
+["Arnold press","Arnold Press","Press Arnold",["Comece com os halteres à frente do rosto, palmas para você","Empurre girando as palmas para a frente","Desça fazendo o giro inverso"],
+["Start with dumbbells in front of your face, palms toward you","Press while rotating palms forward","Lower reversing the rotation"],
+["Empieza con las mancuernas frente al rostro, palmas hacia ti","Empuja girando las palmas al frente","Baja haciendo el giro inverso"]],
+["Elevação lateral","Lateral Raise","Elevación lateral",["Fique em pé, cotovelos levemente dobrados","Suba os braços para os lados até a altura dos ombros","Desça devagar sem balançar o tronco"],
+["Stand with elbows slightly bent","Raise arms out to the sides up to shoulder height","Lower slowly without swinging"],
+["De pie, codos algo flexionados","Sube los brazos a los lados hasta la altura de los hombros","Baja despacio sin balancear el torso"]],
+["Elevação lateral com halteres","Dumbbell Lateral Raise","Elevación lateral con mancuernas",["Halteres ao lado do corpo, tronco um pouco inclinado à frente","Suba liderando com os cotovelos até a linha dos ombros","Desça em dois ou três segundos"],
+["Dumbbells at your sides, torso slightly forward","Lead with the elbows up to shoulder line","Lower over two to three seconds"],
+["Mancuernas a los lados, torso algo inclinado","Sube guiando con los codos hasta los hombros","Baja en dos o tres segundos"]],
+["Elevação frontal","Front Raise","Elevación frontal",["Em pé, pesos à frente das coxas","Suba os braços à frente até a altura dos ombros","Desça com controle sem jogar o quadril"],
+["Stand with weights in front of your thighs","Raise arms forward to shoulder height","Lower under control without hip swing"],
+["De pie, pesos delante de los muslos","Sube los brazos al frente hasta los hombros","Baja con control sin impulso de cadera"]],
+["Crucifixo inverso / Reverse Peck Deck","Reverse Pec Deck","Peck deck invertido",["Sente de frente para o encosto, braços à altura dos ombros","Abra os braços para trás apertando atrás dos ombros","Volte devagar sem soltar o peso"],
+["Sit facing the pad, arms at shoulder height","Open your arms back, squeezing the rear shoulders","Return slowly without dropping the weight"],
+["Siéntate mirando al respaldo, brazos a la altura de los hombros","Abre hacia atrás apretando la parte posterior","Vuelve despacio sin soltar el peso"]],
+["Face pull","Face Pull","Face pull",["Polia na altura do rosto com corda","Puxe em direção à testa abrindo os cotovelos","Volte devagar mantendo o tronco parado"],
+["Set a rope at face height","Pull toward your forehead with elbows flaring out","Return slowly keeping your torso still"],
+["Polea a la altura del rostro con cuerda","Tira hacia la frente abriendo los codos","Vuelve despacio con el torso quieto"]],
+["Remada alta","Upright Row","Remo al mentón",["Segure a barra com pegada um pouco mais larga que os ombros","Puxe até a altura do peito, cotovelos acima das mãos","Desça devagar e pare se o ombro incomodar"],
+["Hold the bar slightly wider than shoulders","Pull to chest height with elbows above hands","Lower slowly and stop if the shoulder hurts"],
+["Agarra la barra algo más ancho que los hombros","Tira hasta el pecho con los codos por encima","Baja despacio y para si molesta el hombro"]],
+["Puxada alta","Lat Pulldown","Jalón al pecho",["Prenda as coxas e segure um pouco além dos ombros","Puxe a barra até o alto do peito levando os cotovelos para baixo","Volte até alongar as costas"],
+["Lock your thighs and grip just wider than shoulders","Pull the bar to the upper chest, driving elbows down","Return until your back stretches"],
+["Fija los muslos y agarra algo más ancho que los hombros","Tira hasta el pecho llevando los codos abajo","Vuelve hasta estirar la espalda"]],
+["Puxada triângulo","Close-Grip Lat Pulldown","Jalón con triángulo",["Sente com o peito alto segurando o triângulo","Puxe até perto do peito com os cotovelos junto ao corpo","Estenda os braços devagar"],
+["Sit tall holding the V-handle","Pull near your chest with elbows close","Extend your arms slowly"],
+["Siéntate erguido sujetando el triángulo","Tira hasta el pecho con los codos pegados","Estira los brazos despacio"]],
+["Barra fixa","Pull-up","Dominadas",["Pendure com os braços estendidos, abdômen firme","Puxe até o queixo passar a barra","Desça por completo com controle"],
+["Hang with arms straight, abs tight","Pull until your chin clears the bar","Lower all the way under control"],
+["Cuélgate con brazos estirados y abdomen firme","Sube hasta pasar la barbilla","Baja del todo con control"]],
+["Remada curvada","Bent-Over Row","Remo con barra inclinado",["Joelhos um pouco dobrados, tronco inclinado e coluna neutra","Puxe a barra em direção ao umbigo","Desça até estender os braços sem arredondar as costas"],
+["Knees soft, torso hinged, neutral spine","Pull the bar toward your navel","Lower to full extension without rounding your back"],
+["Rodillas algo flexionadas, torso inclinado y espalda neutra","Tira la barra hacia el ombligo","Baja hasta estirar sin encorvar la espalda"]],
+["Remada baixa triângulo","Seated Cable Row","Remo sentado en polea",["Sente com os pés apoiados e coluna reta","Puxe o triângulo até o abdômen juntando as escápulas","Volte alongando sem curvar a lombar"],
+["Sit with feet braced and back straight","Pull the handle to your stomach, squeezing shoulder blades","Return with a stretch without rounding the lower back"],
+["Siéntate con pies apoyados y espalda recta","Tira hasta el abdomen juntando las escápulas","Vuelve estirando sin curvar la zona lumbar"]],
+["Remada com apoio no peito","Chest-Supported Row","Remo con apoyo en el pecho",["Apoie o peito no banco inclinado, braços soltos","Puxe os pesos levando os cotovelos para trás","Desça devagar até alongar"],
+["Rest your chest on the incline bench, arms hanging","Pull, driving your elbows back","Lower slowly to a stretch"],
+["Apoya el pecho en el banco inclinado, brazos colgando","Tira llevando los codos atrás","Baja despacio hasta estirar"]],
+["Remada máquina","Machine Row","Remo en máquina",["Ajuste o apoio para o peito e alcance as pegadas","Puxe sem tirar o peito do apoio","Volte com controle até estender os braços"],
+["Adjust the chest pad and reach the handles","Row without lifting your chest off the pad","Return under control to full extension"],
+["Ajusta el apoyo del pecho y alcanza los agarres","Tira sin despegar el pecho","Vuelve con control hasta estirar"]],
+["Remada unilateral serrote","One-Arm Dumbbell Row","Remo con mancuerna a una mano",["Apoie um joelho e a mão no banco, costas retas","Puxe o halter em direção ao quadril","Desça até alongar sem girar o tronco"],
+["Put one knee and hand on a bench, back flat","Pull the dumbbell toward your hip","Lower to a stretch without twisting"],
+["Apoya una rodilla y mano en el banco, espalda recta","Tira la mancuerna hacia la cadera","Baja hasta estirar sin girar el torso"]],
+["Pull over na polia","Straight-Arm Pulldown","Pullover en polea",["De pé diante da polia alta, braços quase estendidos","Leve a barra até as coxas em arco","Volte devagar até a altura da cabeça"],
+["Stand facing a high pulley, arms nearly straight","Sweep the bar down to your thighs","Return slowly to head height"],
+["De pie ante la polea alta, brazos casi estirados","Lleva la barra hasta los muslos en arco","Vuelve despacio hasta la cabeza"]],
+["Encolhimento com halteres","Dumbbell Shrug","Encogimiento con mancuernas",["Halteres ao lado do corpo, ombros relaxados","Eleve os ombros em direção às orelhas e segure","Desça por completo sem rodar os ombros"],
+["Dumbbells at your sides, shoulders relaxed","Shrug toward your ears and hold","Lower fully without rolling the shoulders"],
+["Mancuernas a los lados, hombros relajados","Sube los hombros hacia las orejas y aguanta","Baja del todo sin rotarlos"]],
+["Extensão lombar","Back Extension","Extensión lumbar",["Apoie o quadril no banco e cruze os braços","Desça o tronco com a coluna neutra","Suba até alinhar com as pernas, sem passar"],
+["Set your hips on the bench, arms crossed","Lower your torso with a neutral spine","Rise until in line with your legs, no further"],
+["Apoya la cadera en el banco, brazos cruzados","Baja el torso con la espalda neutra","Sube hasta alinearlo con las piernas, sin pasarte"]],
+["Rosca direta","Barbell Curl","Curl con barra",["Em pé, cotovelos junto ao corpo","Flexione os braços sem mexer os cotovelos","Desça até estender, sem jogar o tronco"],
+["Stand with elbows at your sides","Curl without moving the elbows","Lower to full extension without swinging"],
+["De pie, codos pegados al cuerpo","Flexiona sin mover los codos","Baja hasta estirar sin balancearte"]],
+["Rosca alternada","Alternating Dumbbell Curl","Curl alterno con mancuernas",["Halteres ao lado, palmas para dentro","Suba um de cada vez girando a palma para cima","Desça devagar antes de trocar"],
+["Dumbbells at your sides, palms in","Curl one at a time, turning the palm up","Lower slowly before switching"],
+["Mancuernas a los lados, palmas hacia dentro","Sube una cada vez girando la palma","Baja despacio antes de cambiar"]],
+["Rosca martelo","Hammer Curl","Curl martillo",["Halteres com as palmas voltadas uma para a outra","Flexione mantendo a pegada neutra","Desça com controle"],
+["Hold dumbbells with palms facing each other","Curl keeping the neutral grip","Lower under control"],
+["Mancuernas con las palmas enfrentadas","Flexiona manteniendo el agarre neutro","Baja con control"]],
+["Rosca inclinada com halteres (45°)","Incline Dumbbell Curl","Curl inclinado con mancuernas",["Deite no banco a 45° com os braços soltos","Flexione sem levar os cotovelos à frente","Desça até alongar bem o bíceps"],
+["Lie back on a 45° bench, arms hanging","Curl without moving the elbows forward","Lower to a full biceps stretch"],
+["Recuéstate en el banco a 45°, brazos colgando","Flexiona sin adelantar los codos","Baja hasta estirar bien el bíceps"]],
+["Preacher Curl","Preacher Curl","Curl en banco Scott",["Apoie os braços no banco Scott até a axila","Flexione sem levantar os cotovelos","Desça devagar sem travar no fim"],
+["Rest your upper arms on the preacher pad","Curl without lifting your elbows","Lower slowly without snapping the elbows straight"],
+["Apoya los brazos en el banco Scott","Flexiona sin levantar los codos","Baja despacio sin bloquear el codo"]],
+["Rosca na polia","Cable Curl","Curl en polea",["De frente para a polia baixa, cotovelos fixos","Puxe até perto dos ombros","Volte devagar mantendo tensão"],
+["Face a low pulley with elbows fixed","Curl up near your shoulders","Return slowly keeping tension"],
+["De cara a la polea baja, codos fijos","Sube hasta cerca de los hombros","Vuelve despacio con tensión"]],
+["Tríceps pulley","Triceps Pushdown","Extensión de tríceps en polea",["Cotovelos colados ao corpo diante da polia alta","Estenda os braços para baixo","Volte até cerca de 90° sem abrir os cotovelos"],
+["Elbows pinned to your sides at a high pulley","Extend your arms down","Return to about 90° without flaring"],
+["Codos pegados al cuerpo ante la polea alta","Estira los brazos hacia abajo","Vuelve hasta unos 90° sin abrirlos"]],
+["Tríceps francês na polia","Overhead Cable Extension","Extensión sobre la cabeza en polea",["De costas para a polia, mãos atrás da cabeça","Estenda os braços para a frente e para cima","Volte até alongar o tríceps"],
+["Face away from the pulley, hands behind your head","Extend forward and up","Return to a triceps stretch"],
+["De espaldas a la polea, manos tras la cabeza","Estira hacia delante y arriba","Vuelve hasta estirar el tríceps"]],
+["Tríceps testa","Skull Crusher","Press francés tumbado",["Deitado, barra acima do peito com braços estendidos","Dobre só os cotovelos levando a barra perto da testa","Estenda sem abrir os cotovelos"],
+["Lie with the bar above your chest, arms straight","Bend only the elbows, bringing the bar near your forehead","Extend without flaring"],
+["Acostado, barra sobre el pecho con brazos estirados","Flexiona solo los codos hacia la frente","Estira sin abrir los codos"]],
+["Supino fechado","Close-Grip Bench Press","Press cerrado",["Segure a barra na largura dos ombros","Desça com os cotovelos perto do tronco","Empurre até estender os braços"],
+["Grip the bar shoulder-width","Lower with elbows close to your body","Press to full extension"],
+["Agarra la barra a la anchura de los hombros","Baja con los codos cerca del torso","Empuja hasta estirar"]],
+["Mergulho nas paralelas","Dip","Fondos en paralelas",["Suba nas barras com os braços estendidos","Desça até os cotovelos formarem cerca de 90°","Empurre sem encolher os ombros"],
+["Support yourself on the bars, arms straight","Lower until elbows reach about 90°","Push up without shrugging"],
+["Sube a las barras con brazos estirados","Baja hasta unos 90° de codo","Empuja sin encoger los hombros"]],
+["Rosca inversa","Reverse Curl","Curl invertido",["Segure a barra com as palmas para baixo","Flexione mantendo os punhos retos","Desça devagar"],
+["Hold the bar with palms down","Curl keeping wrists straight","Lower slowly"],
+["Agarra la barra con las palmas abajo","Flexiona con las muñecas rectas","Baja despacio"]],
+["Rosca punho","Wrist Curl","Curl de muñeca",["Apoie os antebraços nas coxas, palmas para cima","Flexione só os punhos","Desça até alongar o antebraço"],
+["Rest forearms on your thighs, palms up","Curl only at the wrists","Lower to a forearm stretch"],
+["Apoya los antebrazos en los muslos, palmas arriba","Flexiona solo las muñecas","Baja hasta estirar el antebrazo"]],
+["Agachamento livre","Barbell Back Squat","Sentadilla con barra",["Barra no trapézio, pés na largura dos ombros, abdômen firme","Desça levando o quadril para trás e os joelhos na direção dos pés","Suba empurrando o chão com o pé inteiro"],
+["Bar on your upper back, feet shoulder-width, core braced","Sit down with knees tracking over toes","Drive up through the whole foot"],
+["Barra en el trapecio, pies a la anchura de los hombros, abdomen firme","Baja con las rodillas en línea con los pies","Sube empujando con todo el pie"]],
+["Agachamento Smith","Smith Machine Squat","Sentadilla en máquina Smith",["Pés um pouco à frente da barra","Desça até onde a lombar ficar neutra","Suba sem travar os joelhos com força"],
+["Set feet slightly ahead of the bar","Descend as far as your lower back stays neutral","Rise without slamming the knees straight"],
+["Pies algo por delante de la barra","Baja hasta donde la zona lumbar siga neutra","Sube sin bloquear las rodillas de golpe"]],
+["Hack","Hack Squat","Sentadilla hack",["Costas e ombros bem apoiados, pés no meio da plataforma","Solte as travas e desça com controle","Empurre sem tirar os calcanhares"],
+["Back and shoulders on the pads, feet mid-platform","Release the handles and lower under control","Push keeping heels down"],
+["Espalda y hombros apoyados, pies en el centro","Quita los seguros y baja con control","Empuja sin levantar los talones"]],
+["Leg Press","Leg Press","Prensa de piernas",["Pés na largura do quadril, lombar colada no banco","Desça até perto de 90° ou mais sem o quadril sair do apoio","Empurre sem travar os joelhos"],
+["Feet hip-width, lower back on the pad","Lower to around 90° or deeper without hips lifting","Press without locking the knees"],
+["Pies a la anchura de la cadera, espalda baja apoyada","Baja hasta unos 90° sin despegar la cadera","Empuja sin bloquear las rodillas"]],
+["Agachamento búlgaro","Bulgarian Split Squat","Sentadilla búlgara",["Apoie o peito do pé de trás num banco","Desça na vertical com o peso na perna da frente","Suba sem deixar o joelho cair para dentro"],
+["Rest the top of your back foot on a bench","Drop straight down with weight on the front leg","Rise without letting the knee cave in"],
+["Apoya el empeine de atrás en un banco","Baja en vertical con el peso delante","Sube sin meter la rodilla hacia dentro"]],
+["Afundo","Lunge","Zancada",["Dê um passo longo mantendo o tronco firme","Desça até o joelho de trás chegar perto do chão","Empurre com a perna da frente para voltar"],
+["Take a long step keeping your torso stable","Lower until the back knee nears the floor","Push through the front leg to return"],
+["Da un paso largo con el torso firme","Baja hasta acercar la rodilla trasera al suelo","Empuja con la pierna delantera"]],
+["Cadeira extensora","Leg Extension","Extensión de piernas",["Ajuste o encosto para o joelho alinhar ao eixo","Estenda as pernas e segure um instante","Desça devagar"],
+["Adjust the seat so knees line up with the pivot","Extend your legs and pause","Lower slowly"],
+["Ajusta el respaldo con la rodilla alineada al eje","Estira las piernas y haz pausa","Baja despacio"]],
+["Cadeira flexora","Seated Leg Curl","Curl femoral sentado",["Joelhos alinhados ao eixo e trava sobre as coxas","Flexione levando os pés para baixo e para trás","Volte devagar até alongar"],
+["Knees on the pivot, thigh pad snug","Curl your heels down and back","Return slowly to a stretch"],
+["Rodillas alineadas al eje y tope sobre los muslos","Flexiona llevando los pies atrás","Vuelve despacio hasta estirar"]],
+["Mesa flexora","Lying Leg Curl","Curl femoral tumbado",["Deite com o rolo logo acima dos calcanhares","Flexione sem levantar o quadril","Desça com controle"],
+["Lie with the roller just above your heels","Curl without lifting your hips","Lower under control"],
+["Acuéstate con el rodillo sobre los talones","Flexiona sin levantar la cadera","Baja con control"]],
+["Stiff (RDL)","Romanian Deadlift","Peso muerto rumano",["Barra junto às coxas, joelhos levemente dobrados","Leve o quadril para trás com a coluna neutra até alongar o posterior","Volte contraindo os glúteos"],
+["Bar against your thighs, knees soft","Push hips back with a neutral spine until hamstrings stretch","Return by squeezing the glutes"],
+["Barra pegada a los muslos, rodillas algo flexionadas","Lleva la cadera atrás con espalda neutra","Vuelve apretando los glúteos"]],
+["Levantamento terra","Deadlift","Peso muerto",["Barra sobre o meio do pé, coluna neutra e braços estendidos","Empurre o chão subindo quadril e peito juntos","Desça pela mesma trajetória com a barra perto do corpo"],
+["Bar over mid-foot, neutral spine, arms straight","Push the floor, raising hips and chest together","Lower along the same path keeping the bar close"],
+["Barra sobre la mitad del pie, espalda neutra y brazos rectos","Empuja el suelo subiendo cadera y pecho a la vez","Baja por la misma línea pegada al cuerpo"]],
+["Hip Thrust","Hip Thrust","Hip thrust",["Apoie as escápulas no banco e a barra sobre o quadril","Suba até o tronco ficar reto, queixo recolhido","Desça com controle sem hiperestender a lombar"],
+["Upper back on the bench, bar across your hips","Drive up until your torso is level, chin tucked","Lower under control without over-arching"],
+["Escápulas en el banco y barra sobre la cadera","Sube hasta alinear el torso, mentón recogido","Baja con control sin arquear la zona lumbar"]],
+["Elevação pélvica","Glute Bridge","Puente de glúteos",["Deite com os joelhos dobrados e pés no chão","Eleve o quadril contraindo os glúteos","Desça devagar sem relaxar no chão"],
+["Lie with knees bent, feet on the floor","Lift your hips by squeezing the glutes","Lower slowly without fully resting"],
+["Acuéstate con rodillas flexionadas y pies apoyados","Eleva la cadera apretando los glúteos","Baja despacio sin descansar"]],
+["Coice na polia","Cable Kickback","Patada de glúteo en polea",["Prenda a tornozeleira e apoie as mãos","Leve a perna para trás sem arquear a lombar","Volte com controle"],
+["Attach the ankle strap and hold the frame","Kick back without arching your lower back","Return under control"],
+["Coloca la tobillera y sujétate","Lleva la pierna atrás sin arquear la espalda","Vuelve con control"]],
+["Cadeira abdutora","Hip Abduction Machine","Abductores en máquina",["Sente com os apoios por fora dos joelhos","Abra as pernas e segure um instante","Feche devagar"],
+["Sit with pads outside your knees","Push your legs apart and pause","Close slowly"],
+["Siéntate con los apoyos por fuera de las rodillas","Abre las piernas y haz pausa","Cierra despacio"]],
+["Cadeira adutora","Hip Adduction Machine","Aductores en máquina",["Sente com os apoios por dentro dos joelhos","Feche as pernas com controle","Abra devagar até um alongamento confortável"],
+["Sit with pads inside your knees","Squeeze your legs together","Open slowly to a comfortable stretch"],
+["Siéntate con los apoyos por dentro de las rodillas","Cierra las piernas con control","Abre despacio hasta un estiramiento cómodo"]],
+["Panturrilha","Standing Calf Raise","Elevación de gemelos de pie",["Apoie a ponta dos pés no degrau","Suba o máximo possível e segure","Desça até alongar bem"],
+["Balls of your feet on a step","Rise as high as you can and hold","Lower to a deep stretch"],
+["Apoya la punta de los pies en el escalón","Sube al máximo y aguanta","Baja hasta estirar bien"]],
+["Panturrilha sentada","Seated Calf Raise","Elevación de gemelos sentado",["Sente com o apoio sobre os joelhos","Eleve os calcanhares ao máximo","Desça devagar até alongar"],
+["Sit with the pad on your knees","Raise your heels as high as possible","Lower slowly to a stretch"],
+["Siéntate con el apoyo sobre las rodillas","Eleva los talones al máximo","Baja despacio hasta estirar"]],
+["Abdominal na polia","Cable Crunch","Crunch en polea",["Ajoelhe diante da polia alta com a corda junto à cabeça","Enrole o tronco levando os cotovelos às coxas","Volte devagar sem usar o quadril"],
+["Kneel before a high pulley, rope by your head","Curl your torso, elbows toward thighs","Return slowly without using the hips"],
+["Arrodíllate ante la polea alta con la cuerda junto a la cabeza","Enrolla el torso llevando codos a muslos","Vuelve despacio sin usar la cadera"]],
+["Abdominal supra","Crunch","Crunch abdominal",["Deite com os joelhos dobrados e mãos no peito","Eleve as escápulas do chão soltando o ar","Desça com controle sem puxar o pescoço"],
+["Lie with knees bent, hands on chest","Lift your shoulder blades while breathing out","Lower under control without pulling your neck"],
+["Acuéstate con rodillas flexionadas y manos en el pecho","Eleva las escápulas soltando el aire","Baja sin tirar del cuello"]],
+["Abdominal infra","Lying Leg Raise","Elevación de piernas tumbado",["Deite e mantenha a lombar colada no chão","Eleve as pernas levando o quadril um pouco para cima","Desça só até onde a lombar não descolar"],
+["Lie with your lower back pressed down","Raise your legs and curl the hips slightly","Lower only while your back stays down"],
+["Acuéstate con la zona lumbar pegada al suelo","Eleva las piernas y un poco la cadera","Baja solo sin despegar la espalda"]],
+["Prancha","Plank","Plancha",["Apoie antebraços e pontas dos pés","Mantenha o corpo reto contraindo abdômen e glúteos","Respire e pare quando o quadril cair (anote os segundos em reps)"],
+["Rest on forearms and toes","Hold a straight line with abs and glutes tight","Breathe and stop when hips drop (log seconds as reps)"],
+["Apóyate en antebrazos y puntas de los pies","Mantén el cuerpo recto apretando abdomen y glúteos","Respira y para si cae la cadera (anota segundos como reps)"]],
+["Abdominal russo","Russian Twist","Giro ruso",["Sente inclinado com os joelhos dobrados","Gire o tronco de um lado ao outro com controle","Mantenha o peito alto e a coluna longa"],
+["Sit leaning back with knees bent","Rotate side to side under control","Keep your chest up and spine long"],
+["Siéntate inclinado con rodillas flexionadas","Gira el torso de lado a lado con control","Mantén el pecho alto y la espalda larga"]]];
+const LIBMAP=new Map();LIB.forEach(x=>x.slice(0,3).forEach(n=>{if(!LIBMAP.has(norm(n)))LIBMAP.set(norm(n),x)}));
+const libFind=name=>LIBMAP.get(norm(name));
+const libName=x=>x[LANGI];
+const EQUIP=[[/smith|máquina|cadeira|leg press|^hack|peck|mesa flexora/i,'Máquina'],[/polia|cross over|puxada|pulley|face pull|remada baixa/i,'Cabo'],[/halter|serrote|martelo|arnold|alternada|inclinada/i,'Halteres'],[/flexão|barra fixa|paralelas|prancha|abdominal (supra|infra|russo)|elevação pélvica/i,'Peso do corpo'],[/barra|agachamento|terra|stiff|hip thrust|remada|rosca|militar|testa|fechado|preacher/i,'Barra'],[/./,'Livre']];
+const equipOf=x=>EQUIP.find(([re])=>re.test(x[0]))[1];
+const plain=t=>norm(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+function libList(){
+  const q=plain(V.q||''),list=LIB.filter(x=>(!V.lm||muscleOf(x[0])===V.lm)&&(!q||x.slice(0,3).some(n=>plain(n).includes(q))));
+  return list.map(x=>`<div class="card row libx" data-a="libopen" data-id="${esc(x[0])}" role="button" tabindex="0"><div class="grow"><h2>${esc(libName(x))}</h2><div class="mut">${muscleOf(x[0])} · ${equipOf(x)}</div></div><span class="mut">${ic('right')}</span></div>`).join('')||empty('dumb','Nenhum exercício encontrado');
+}
+const backHist=()=>btn('hback',ic('back'),'round','','Voltar');
 /* ---------- calculadora de anilhas ---------- */
 const PLATES=[25,20,15,10,5,2.5,1.25];
 function platesFor(total,bar){
@@ -645,8 +923,8 @@ const mmss=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
 /* ---------- planilha (CSV) no formato que o Excel em português abre direto ---------- */
 function csvText(){
   const cell=v=>{let t=String(v??'');if(/^[=+\-@\t\r]/.test(t))t="'"+t;return /[";\n\r]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t};
-  const rows=[['Data','Treino','Exercício','Série','Carga (kg)','Reps','Reps na reserva']];
-  S.sessions.forEach(s=>s.ex.forEach(e=>e.sets.forEach((t,i)=>rows.push([new Date(s.date).toLocaleDateString('pt-BR'),s.dayName,e.name,i+1,fmt(t.w||0),t.r,t.rir??'']))));
+  const rows=[['Data','Treino','Exercício','Série','Carga (kg)','Reps','Reps na reserva'].map(tr)];
+  S.sessions.forEach(s=>s.ex.forEach(e=>e.sets.forEach((t,i)=>rows.push([new Date(s.date).toLocaleDateString(LOCALE),tr(s.dayName),tr(e.name),i+1,fmt(t.w||0),t.r,t.rir??'']))));
   return '\ufeff'+rows.map(r=>r.map(cell).join(';')).join('\r\n');
 }
 
@@ -696,12 +974,12 @@ const AFTER=new RegExp(String.raw`^((?:.*?\D)??)[\s:;,|\-–—]*${SETS}\s*\.?$`
 const BEFORE=new RegExp(String.raw`^${SETS}[\s:\-–—]+(\D.*)$`,'i');
 const EXTRA=new RegExp(String.raw`(\d\s*(?:[x×]|s[eé]ries?(?:\s*de)?|sets?(?:\s*de)?)\s*(?:${REPS})?(?:\s*(?:reps?|repeti[çc][õo]es))?)(?:\s*\([^)]*\)|(?:\s*[-–—@|;x×]\s*|\s*,\s+|\s*com\s+|\s*c\/\s*|\s+)\d+(?:[.,]\d+)?\s*kg\b.*)$`,'i');
 const LIST=/^(.*[^\d\s,\/])[\s:\-–—]+(\d{1,2}(?:\s*[,\/]\s*\d{1,2}){2,})$/;
-const ENDDAY=/^(.+?)\s*[\-–—|(:]\s*(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)(?:[- ]feira)?\s*\)?\s*:?$/i;
-const dayIndex=w=>['seg','ter','qua','qui','sex','sab','dom'].indexOf(w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().slice(0,3));
+const ENDDAY=/^(.+?)\s*[\-–—|(:]\s*(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[ée]rcoles|jueves|viernes)(?:[- ]feira)?\s*\)?\s*:?$/i;
+const dayIndex=w=>[/^(seg|mon|lun)/,/^(ter|tue|mar)/,/^(qua|wed|mie)/,/^(qui|thu|jue)/,/^(sex|fri|vie)/,/^(sab|sat)/,/^(dom|sun)/].findIndex(re=>re.test(w.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()));
 const title1=s=>s===s.toUpperCase()?s.charAt(0)+s.slice(1).toLowerCase():s;
 const IMP={name:'',text:'',use:true,shared:false};
 const KNOWN=/^(push|pull|legs?|upper|lower|full ?body|peito|costas|pernas?|ombros?|bra[çc]os?|b[ií]ceps|tr[ií]ceps|gl[uú]teos?|treino\s+\S{1,3}|dia\s+\d)(\s*(e|\+|\/|&)\s*[a-zà-ú]+)?(\s+[a-c12])?$/i;
-const WEEKDAY=/^(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo)(?:[- ]feira)?(?![a-zà-ú])\s*[:\-–—|(]?\s*(.*?)\)?\s*:?$/i;
+const WEEKDAY=/^(segunda|ter[çc]a|quarta|quinta|sexta|s[áa]bado|domingo|monday|tuesday|wednesday|thursday|friday|saturday|sunday|lunes|martes|mi[ée]rcoles|jueves|viernes)(?:[- ]feira)?(?![a-zà-ú])\s*[:\-–—|(]?\s*(.*?)\)?\s*:?$/i;
 function parseSplit(text){
   const days=[];let cur=null,gap=true;
   const open=(name,w)=>{cur={name:name.slice(0,40),ex:[],wd:w};days.push(cur)};
@@ -861,7 +1139,7 @@ function logWeight(v){
 const okWeight=v=>v!=null&&v>=20&&v<=400;
 function weightCard(){
   const w=weights(),last=w[w.length-1],diff=w.length>1?Math.round((last.v-w[0].v)*10)/10:null;
-  return `<div class="card"><div class="row"><div class="grow"><div class="mut">Peso corporal</div><h2 style="font-size:24px">${last?fmt(last.v)+' kg':'Sem registro'}</h2>${diff!=null?`<div class="mut">${diff>0?'+':''}${fmt(diff)} kg desde ${new Date(w[0].date).toLocaleDateString('pt-BR')}</div>`:''}</div>${btn('wlog','+ Registrar','pri')}</div>
+  return `<div class="card"><div class="row"><div class="grow"><div class="mut">Peso corporal</div><h2 style="font-size:24px">${last?fmt(last.v)+' kg':'Sem registro'}</h2>${diff!=null?`<div class="mut">${diff>0?'+':''}${fmt(diff)} kg desde ${new Date(w[0].date).toLocaleDateString(LOCALE)}</div>`:''}</div>${btn('wlog','+ Registrar','pri')}</div>
   ${w.length>1?chart(w,x=>x.v):'<div class="mut" style="margin-top:8px">O gráfico aparece com registros em dois dias diferentes.</div>'}</div>`;
 }
 
@@ -888,7 +1166,7 @@ templates(){
 welcome(){
   const P=S.profile,first=!P.done;
   return{title:first?'Boas-vindas':'Editar perfil',act:first?'':backBtn('profile'),html:`<div class="card"><div class="mut" style="margin-bottom:12px">${first?'Vamos montar seu perfil. Os dados ficam só neste celular.':'Atualize seus dados.'}</div>
-  <label class="mut">Nome<input id="w_name" maxlength="40" autocomplete="given-name" value="${esc(P.name)}"></label>
+  <div class="mut">Idioma</div>${langChips()}<label class="mut">Nome<input id="w_name" maxlength="40" autocomplete="given-name" value="${esc(P.name)}"></label>
   <label class="mut">Idade<input id="w_age" inputmode="numeric" value="${esc(P.age??'')}"></label>
   <label class="mut">Altura (cm)<input id="w_height" inputmode="decimal" placeholder="ex.: 175" value="${esc(P.height??'')}"></label>
   <label class="mut">Peso (kg)<input id="w_weight" inputmode="decimal" placeholder="ex.: 75,5" value="${weights().length?fmt(weights().at(-1).v):''}"></label>
@@ -929,7 +1207,7 @@ session(){
     const up=suggestion(e),stl=up||lightNow()?null:stall(e.name),ref=p=>p&&lightNow()?lighter(p.w):p?.w;
     h+=`<div class="card"><h2 class="ex-name">${esc(e.name)}</h2><div class="row" style="gap:4px">${btn('smove',ic('up'),'ic',`data-i="${i}" data-n="-1"${i?'':' disabled style="opacity:.3"'}`,'Subir exercício')}${btn('smove',ic('down'),'ic',`data-i="${i}" data-n="1"${i<D.ex.length-1?'':' disabled style="opacity:.3"'}`,'Descer exercício')}<span class="grow"></span>${btn('swap',ic('pen'),'round',`data-i="${i}"`,'Trocar exercício')}${btn('xdel',ic('x'),'del',`data-i="${i}"`,'Remover exercício')}</div>
     <div class="mut">${e.reps?'Alvo: '+esc(e.reps)+' reps · ':''}${l?'Última: '+day(l.date):'Sem registro anterior'}</div>
-    <div class="row" style="gap:14px">${btn('exrest','Descanso: '+(restOf(e.name)?mmss(restOf(e.name)):'desligado'),'link',`data-i="${i}"`)}${usesBar(e.name)?btn('plates','Anilhas','link',`data-i="${i}"`):''}</div>
+    <div class="row" style="gap:14px">${btn('exrest','Descanso: '+(restOf(e.name)?mmss(restOf(e.name)):'desligado'),'link',`data-i="${i}"`)}${usesBar(e.name)?btn('plates','Anilhas','link',`data-i="${i}"`):''}${libFind(e.name)?btn('libopen','Como fazer','link',`data-id="${esc(libFind(e.name)[0])}"`):''}</div>
     ${up?`<div class="up row"><span class="grow">${up.why} Tente <b>${fmt(up.w)} kg</b>.</span>${e.up?'<span class="tag">APLICADO</span>':btn('useup','Usar','pri',`data-i="${i}"`)}</div>`:''}
     <textarea class="wide" rows="1" placeholder="Anotações (ajuste do banco, pegada…)" data-note="${i}">${esc(S.notes[norm(e.name)]||'')}</textarea>
     ${stl?`<div class="stall"><b>Sem evolução há ${stl.weeks} semanas.</b> ${stallTip(stl)}</div>`:''}
@@ -944,7 +1222,7 @@ session(){
     });
     h+=`</div>${btn('sadd','+ Adicionar série','wide',`data-i="${i}"`)}${e.sets.length?btn('sdel','Remover última série','del wide',`data-i="${i}"`):''}</div>`;
   });
-  h+=btn('xadd','+ Adicionar exercício','pri wide')+btn('discard','Descartar treino','del wide');
+  h+=btn('xadd','+ Adicionar exercício','pri wide')+btn('libpick','Escolher da biblioteca','wide','data-id="session"')+btn('discard','Descartar treino','del wide');
   return{title:D.dayName,html:h,act:btn('finish','Concluir','pri')};
 },
 splits(){
@@ -965,13 +1243,13 @@ day(){
   d.ex.forEach((e,i)=>h+=`<div class="card"><input data-ex="name" data-i="${i}" value="${esc(e.name)}" maxlength="60" aria-label="Nome do exercício">
   <div class="row" style="margin-top:8px"><label class="grow mut">Séries<input inputmode="numeric" data-ex="sets" data-i="${i}" value="${esc(e.sets)}"></label><label class="grow mut">Reps alvo<input data-ex="reps" data-i="${i}" value="${esc(e.reps)}" placeholder="ex.: 8-12" maxlength="12"></label></div>
   <div class="row" style="margin-top:8px">${btn('emove',ic('up'),'ic',`data-i="${i}" data-n="-1"`,'Subir')}${btn('emove',ic('down'),'ic',`data-i="${i}" data-n="1"`,'Descer')}<span class="grow"></span>${btn('edel','Remover','del',`data-i="${i}"`)}</div></div>`);
-  return{title:d.name,html:h+btn('enew','+ Adicionar exercício','pri wide'),act:btn('back',ic('back'),'round','','Voltar')};
+  return{title:d.name,html:h+btn('enew','+ Adicionar exercício','pri wide')+btn('libpick','Escolher da biblioteca','wide','data-id="day"'),act:btn('back',ic('back'),'round','','Voltar')};
 },
 profile(){
   const P=S.profile,name=P.name||'Seu nome',photo=String(P.photo||'').startsWith('data:image/')?`<img src="${esc(P.photo)}" alt="">`:esc((P.name||'?')[0].toUpperCase());
   const h=`<div class="row" style="margin-bottom:16px">${btn('photo',photo,'ava','','Trocar foto')}<div class="grow stats"><div><span>Treinos</span><b>${S.sessions.length}</b></div><div><span>Sequência</span><b>${streak()} ${streak()===1?'dia':'dias'}</b></div><div><span>Séries</span><b>${S.sessions.reduce((a,s)=>a+nsets(s),0)}</b></div></div></div>
   ${P.age||P.height?`<div class="mut" style="margin:-6px 2px 14px">${[P.age?esc(P.age)+' anos':'',P.height?esc(P.height)+' cm':''].filter(Boolean).join(' · ')}</div>`:''}
-  ${milestoneCard()}${weightCard()}${weekly()}<div class="sec">Painel</div><div class="grid">${[['stats','chart','Estatísticas'],['exercises','dumb','Exercícios'],['measures','body','Medidas'],['calendar','cal','Calendário'],['muscles','bars','Músculos']].map(([k,i,l])=>btn('tab',ic(i)+l,'',`data-id="${k}"`)).join('')}</div>
+  ${milestoneCard()}${weightCard()}${weekly()}<div class="sec">Painel</div><div class="grid">${[['stats','chart','Estatísticas'],['exercises','dumb','Exercícios'],['measures','body','Medidas'],['calendar','cal','Calendário'],['muscles','bars','Músculos'],['library','dumb','Biblioteca']].map(([k,i,l])=>btn('tab',ic(i)+l,'',`data-id="${k}"`)).join('')}</div>
   <div class="sec">Treinos ${S.sessions.length?btn('tab','Ver todos','link','data-id="history"'):''}</div>${S.sessions.length?S.sessions.slice(-2).reverse().map(workoutCard).join(''):empty('dumb','Sem treinos')}`;
   return{title:name,html:h,act:btn('pname',ic('pen'),'round','','Editar perfil')+btn('tab',ic('gear'),'round','data-id="backup"','Configurações e backup')};
 },
@@ -999,6 +1277,18 @@ muscles(){
   <div class="card"><h2>Séries nesta semana</h2><div class="mut">"Antes" é a semana passada. Conta só o músculo principal; aquecimento fica de fora.</div>${rows||'<div class="mut" style="margin-top:12px">Sem treinos nas últimas duas semanas.</div>'}</div>
   <div class="sec">Corrigir músculo</div><div class="card">${allNames().map(n=>`<label class="row" style="margin-top:8px"><span class="grow">${esc(n)}</span><select style="width:150px;flex:none" data-muscle="${esc(n)}">${MUSCLES.map(m=>`<option${m===muscleOf(n)?' selected':''}>${m}</option>`).join('')}</select></label>`).join('')||'<div class="mut">Nenhum exercício.</div>'}</div>`};
 },
+library(){
+  const muscles=MUSCLES.filter(m=>LIB.some(x=>muscleOf(x[0])===m));
+  return{title:V.pick?'Adicionar exercício':'Biblioteca',act:backHist(),html:`<input id="lsearch" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício" value="${esc(V.q||'')}"><div class="chips">${[['','Todos'],...muscles.map(m=>[m,m])].map(([k,n])=>btn('lmuscle',n,(V.lm||'')===k?'pri':'',`data-id="${k}" aria-pressed="${(V.lm||'')===k}"`)).join('')}</div><div id="liblist" style="margin-top:12px">${libList()}</div>`};
+},
+libitem(){
+  const x=libFind(V.ex);if(!x)return{title:'Biblioteca',act:backHist(),html:empty('dumb','Nenhum exercício encontrado')};
+  const [main,aux]=regionsOf(x[0]),names=a=>a.map(k=>REGIONS[k]),done=points(x[0]).length;
+  const row=(l,a)=>a.length?`<div class="row" style="margin-top:6px;align-items:flex-start"><span class="mut" style="width:96px;flex:none">${l}</span><span class="grow">${names(a).map(n=>`<span class="pill">${n}</span>`).join(' ')}</span></div>`:'';
+  const add=V.pick?btn('libadd',V.pick==='day'?'Adicionar ao split':'Adicionar ao treino','pri wide',`data-id="${esc(x[0])}"`):S.draft?btn('libadd','Adicionar ao treino atual','pri wide',`data-id="${esc(x[0])}"`):'';
+  return{title:libName(x),act:backHist(),html:`<div class="card">${row('Principal',main)}${row('Auxiliares',aux)}<div class="row" style="margin-top:6px"><span class="mut" style="width:96px;flex:none">Equipamento</span><span>${equipOf(x)}</span></div></div>
+  <div class="card"><h2>Como fazer</h2><ol class="steps">${x[3+LANGI].map(t=>`<li translate="no">${esc(t)}</li>`).join('')}</ol><div class="mut">Orientação geral. Se sentir dor, pare e procure um profissional.</div></div>${add}${done?btn('exopen','Ver meu histórico','wide',`data-id="${esc(x[0])}"`):''}`};
+},
 exercises(){
   return{title:'Exercícios',act:backBtn('profile'),html:allNames().map(n=>{const p=points(n);return `<div class="card row" data-a="exopen" data-id="${esc(n)}" role="button" tabindex="0"><div class="grow"><h2>${esc(n)}</h2><div class="mut">${p.length?p.length+(p.length===1?' treino':' treinos')+' · recorde '+fmt(Math.max(...p.map(x=>x.w)))+' kg':'Sem registros'}</div></div><span class="mut">${ic('right')}</span></div>`}).join('')||empty('dumb','Nenhum exercício')};
 },
@@ -1023,16 +1313,16 @@ calendar(){
   let cells=['S','T','Q','Q','S','S','D'].map(l=>`<span class="mut">${l}</span>`).join('')+'<span></span>'.repeat(off);
   for(let i=1;i<=days;i++){const d=new Date(y,m,i),on=S.sessions.some(s=>same(s.date,d));cells+=btn('pick',i,`${on?'on ':''}${same(d,Date.now())?'today ':''}${V.sel===i?'sel':''}`,`data-id="${i}"`)}
   const picked=V.sel?S.sessions.filter(s=>same(s.date,new Date(y,m,V.sel))):[];
-  const title=base.toLocaleDateString('pt-BR',{month:'long',year:'numeric'});
+  const title=base.toLocaleDateString(LOCALE,{month:'long',year:'numeric'});
   return{title:'Calendário',act:backBtn('profile'),html:`<div class="card row">${flame.replace('<svg','<svg style="width:40px;height:40px;fill:#ff9f0a"')}<div class="grow"><h2 style="font-size:24px">${streak()} ${streak()===1?'dia':'dias'}</h2><div class="mut">em sequência · ${trainedSet().size} dias treinados no total</div></div></div><div class="card"><div class="row" style="margin-bottom:12px">${btn('month',ic('left'),'ic','data-n="-1"','Mês anterior')}<h2 class="grow" style="text-align:center">${title[0].toUpperCase()+title.slice(1)}</h2>${btn('month',ic('right'),'ic','data-n="1"','Próximo mês')}</div><div class="cal">${cells}</div></div>${V.sel?(picked.length?picked.map(workoutCard).join(''):empty('cal','Sem treino neste dia')):''}`};
 },
 backup(){
-  return{title:'Configurações',act:backBtn('profile'),html:`<div class="card"><h2>Tema</h2><div class="themes">${Object.entries(THEMES).map(([k,[n,bg,,acc]])=>btn('theme',`<span class="sw" style="background:linear-gradient(135deg,${bg} 50%,${acc} 50%)"></span>${n}`,themeId()===k?'on':'',`data-id="${k}" aria-pressed="${themeId()===k}"`)).join('')}</div></div>
+  return{title:'Configurações',act:backBtn('profile'),html:`${langCard()}<div class="card"><h2>Tema</h2><div class="themes">${Object.entries(THEMES).map(([k,[n,bg,,acc]])=>btn('theme',`<span class="sw" style="background:linear-gradient(135deg,${bg} 50%,${acc} 50%)"></span>${n}`,themeId()===k?'on':'',`data-id="${k}" aria-pressed="${themeId()===k}"`)).join('')}</div></div>
   <div class="card"><h2>Estilo de animação</h2><div class="mut">Muda as transições e o efeito ao marcar uma série. Toque para ver.</div><div class="chips">${[['auto','Do tema ('+FXNAMES[THEMES[themeId()][4]]+')'],...Object.entries(FXNAMES)].map(([k,n])=>btn('fx',n,(Object.hasOwn(FXNAMES,S.fx)?S.fx:'auto')===k?'pri':'',`data-id="${k}"`)).join('')}</div>${calm.matches?'<div class="mut" style="margin-top:8px">As animações estão desligadas; ligue no cartão Animações.</div>':''}</div>
   <div class="card"><h2>Descanso</h2><label class="mut">Segundos entre séries (0 desliga)<input inputmode="numeric" data-rsecs value="${esc(S.restSecs)}"></label>
   <div class="row" style="margin-top:10px"><span class="grow mut">Manter a tela ligada durante o treino</span>${btn('awake',S.awake?'Ligado':'Desligado',S.awake?'pri':'')}</div></div>
   <div class="card"><h2>Animações</h2><div class="mut">${calm.matches?'Desligadas':'Ligadas'}${S.motion?'':' (seguindo o celular)'}${reduceQ.matches?'. O celular pede para reduzir.':'.'}</div>${btn('motion',calm.matches?'Ligar animações':'Desligar animações',calm.matches?'pri wide':'wide',`data-id="${calm.matches?'on':'off'}"`)}</div>
-  <div class="card"><h2>Aquecimento</h2><div class="row"><span class="grow mut">Gerar no primeiro exercício ao iniciar o treino</span>${btn('autowarm',S.autoWarm?'Ligado':'Desligado',S.autoWarm?'pri':'')}</div></div>
+  ${warmCard()}
   <div class="card"><h2>Durante o treino</h2><div class="row"><span class="grow mut">Modo fantasma: comparar com a última vez</span>${btn('ghost',S.ghost?'Ligado':'Desligado',S.ghost?'pri':'')}</div>
   <div class="row" style="margin-top:10px"><span class="grow mut">Perguntar as reps na reserva após cada série</span>${btn('riron',S.rirOn?'Ligado':'Desligado',S.rirOn?'pri':'')}</div></div>
   <div class="card"><h2>Semana leve</h2><div class="mut">${inDeload()?'Ligada até '+shortDate(S.deloadUntil)+'.':'7 dias com menos séries e cerca de 10% menos carga.'}</div>${btn('deload',inDeload()?'Encerrar':'Começar agora','wide',`data-id="${inDeload()?'stop':'start'}"`)}</div>
@@ -1045,7 +1335,7 @@ backup(){
 function chart(p,val){
   const W=320,H=150,max=Math.max(...p.map(val)),min=Math.min(...p.map(val)),span=max-min||1;
   const x=i=>p.length===1?W/2:40+i*(W-52)/(p.length-1),y=v=>max===min?H/2:14+(max-v)/span*(H-44);
-  const d=t=>new Date(t).toLocaleDateString('pt-BR',{day:'2-digit',month:'2-digit'});
+  const d=t=>new Date(t).toLocaleDateString(LOCALE,{day:'2-digit',month:'2-digit'});
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Evolução de ${fmt(val(p[0]))} para ${fmt(val(p[p.length-1]))}">
   <text x="0" y="${y(max)+4}">${fmt(max)}</text>${max!==min?`<text x="0" y="${y(min)+4}">${fmt(min)}</text>`:''}
   <polyline fill="none" style="stroke:var(--acc)" stroke-width="2.5" points="${p.map((q,i)=>x(i)+','+y(val(q))).join(' ')}"/>
@@ -1057,7 +1347,7 @@ function render(){
   const r=screens[S.profile.done||V.tab==='install'?V.tab:'welcome']();
   nav.hidden=!S.profile.done;
   title.textContent=r.title;view.innerHTML=r.html;act.innerHTML=(S.profile.done&&['home','train','importer','profile'].includes(V.tab)?fireBtn():'')+(r.act||'');
-  const root={home:'home',train:'train',session:'train',splits:'train',split:'train',day:'train',install:'home',templates:'train',summary:'home',importer:'importer'}[V.tab]||'profile';
+  const root={library:V.pick?'train':'profile',libitem:V.pick?'train':'profile',home:'home',train:'train',session:'train',splits:'train',split:'train',day:'train',install:'home',templates:'train',summary:'home',importer:'importer'}[V.tab]||'profile';
   if(!nav.firstChild)nav.innerHTML='<i class="ind"></i>'+[['home','home','Início'],['train','dumb','Treino'],['importer','plus','Importar'],['profile','user','Perfil']].map(([k,i,l])=>btn('tab',`<span>${ic(i)}</span>${l}`,'',`data-id="${k}"`)).join('');
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===root));
   nav.firstChild.style.transform=`translateX(${ROOTS.indexOf(root)*100}%)`;
@@ -1093,6 +1383,19 @@ const actions={
     dropPlaceholder();S.splits.push(s);S.activeSplitId=s.id;save();go('train');toast(name+' adicionado');
   },
   metric(d){V.metric=d.id;render()},
+  libopen(d){go('libitem',{ex:d.id,pick:V.pick,id:V.tab==='library'?V.id:undefined,day:V.day})},
+  libpick(d){go('library',d.id==='day'?{pick:'day',id:V.id,day:V.day}:{pick:'session'})},
+  lmuscle(d){V.lm=d.id;history.replaceState(V,'');render()},
+  hback(){history.back()},
+  libadd(d){
+    const name=d.id,back=V.tab==='libitem'&&V.pick?-2:-1;
+    if(V.pick==='day'){const day=curDay();if(!day)return;day.ex.push({id:uid(),name,sets:3,reps:''});save();toast(LANGI?libName(libFind(name))+' ✓':name+' ✓');history.go(back)}
+    else if(S.draft){S.draft.ex.push({name,reps:'',sets:mkSets(name,2)});save();toast(libName(libFind(name))+' ✓');if(V.pick)history.go(back);else go('session')}
+  },
+  setlang(d){
+    if(d.id===LANG)return;
+    S.lang=d.id;save();try{sessionStorage.setItem('carga.tab',V.tab)}catch(e){}location.reload();
+  },
   region(d){V.region=V.region===d.id?'':d.id;render()},
   mmode(d){V.mmode=d.id;render()},
   async plates(d){
@@ -1147,8 +1450,8 @@ const actions={
   ifile:()=>document.getElementById('txt').click(),
   async iprompt(){
     const q='Transcreva o treino do arquivo que estou enviando para texto simples. Uma linha com o nome de cada sessão (com o dia da semana antes, se houver, ex.: "Segunda - Push") e, abaixo, um exercício por linha no formato "Nome 3x8-12". Linha em branco entre sessões. Não invente nada e não escreva mais nada além disso.';
-    try{await navigator.clipboard.writeText(q);await ask('Pedido copiado','Cole no assistente e anexe a foto ou o PDF.',[['Ok','pri']])}
-    catch(e){await ask('Copie o pedido',q,[['Ok','pri']])}
+    const qt=tr(q);try{await navigator.clipboard.writeText(qt);await ask('Pedido copiado','Cole no assistente e anexe a foto ou o PDF.',[['Ok','pri']])}
+    catch(e){await ask('Copie o pedido',qt,[['Ok','pri']])}
   },
   icreate(){
     const days=parseSplit(IMP.text).map(d=>({id:uid(),name:d.name,wd:d.wd,ex:d.ex.map(e=>({id:uid(),...e}))}));
@@ -1195,14 +1498,17 @@ const actions={
   ghost(){S.ghost=!S.ghost;save();render()},
   riron(){S.rirOn=!S.rirOn;save();render()},
   warm(d){
-    const e=S.draft.ex[d.i],w=warmSets(workWeight(e));
+    const e=S.draft.ex[d.i],w=warmSets(workWeight(e),e.name);
     if(!w.length){toast('Digite a carga da 1ª série (acima de 2,5 kg)');return}
     e.warm=w;save();render();
   },
   warmdel(d){const e=S.draft.ex[d.i],old=e.warm;delete e.warm;save();render();toast('Aquecimento removido',()=>{e.warm=old})},
   wcheck(d){const t=S.draft.ex[d.i].warm[d.j];t.ok=!t.ok;if(t.ok)navigator.vibrate?.(20);save();render()},
   sharecard(d){const s=S.sessions.find(x=>x.id===d.id);if(s)shareCard(s)},
-  autowarm(){S.autoWarm=!S.autoWarm;save();render()},
+  wscope(d){S.autoWarm=d.id!=='off';S.warmAll=d.id==='all';save();render()},
+  wpreset(d){S.warmSteps=WARM_PRESETS[d.id][1].map(x=>[...x]);save();render()},
+  wstepadd(){const a=warmSteps().map(x=>[...x]),top=Math.max(...a.map(x=>x[0]));a.push([Math.min(95,top+10),3]);S.warmSteps=a;save();render()},
+  wstepdel(d){const a=warmSteps().map(x=>[...x]);if(a.length<2)return;a.splice(+d.i,1);S.warmSteps=a;save();render()},
   sadd(d){S.draft.ex[d.i].sets.push({w:'',r:'',ok:false});save();render()},
   sdel(d){
     const a=S.draft.ex[d.i].sets;if(!a.length)return;
@@ -1276,7 +1582,8 @@ document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.tar
 /* digitação: atualiza o estado sem redesenhar a tela */
 document.addEventListener('input',e=>{
   const t=e.target,d=t.dataset;
-  if(t.id==='iname'){IMP.name=t.value}
+  if(t.id==='lsearch'){V.q=t.value;history.replaceState(V,'');document.getElementById('liblist').innerHTML=libList()}
+  else if(t.id==='iname'){IMP.name=t.value}
   else if(t.id==='itext'){IMP.text=t.value;document.getElementById('prev').innerHTML=preview()}
   else if(t.id==='iuse'){IMP.use=t.checked}
   else if(d.f){
@@ -1288,6 +1595,7 @@ document.addEventListener('input',e=>{
   else if(d.dname!==undefined){if(t.value.trim()){curDay().name=t.value.trim();title.textContent=t.value;save()}}
   else if(d.inc!==undefined){const n=num(t.value);if(n!=null&&n<=50){S.inc=n;save()}}
   else if(d.rsecs!==undefined){const n=parseInt(t.value,10);if(n>=0&&n<=900){S.restSecs=n;save()}}
+  else if(d.wstep!==undefined){const n=parseInt(t.value,10),k=+d.k;if(k?n>=1&&n<=30:n>=0&&n<=95){const a=warmSteps().map(x=>[...x]);a[d.wstep][k]=n;S.warmSteps=a;save()}}
   else if(d.ex==='sets'){const n=parseInt(t.value,10);if(n>=1&&n<=20){curDay().ex[d.i].sets=n;save()}}
   else if(d.ex==='reps'){curDay().ex[d.i].reps=t.value.trim();save()}
 });
@@ -1322,6 +1630,8 @@ document.getElementById('txt').onchange=async e=>{
 /* texto compartilhado de outro app */
 const shared=new URLSearchParams(location.search).get('text');
 if(shared){IMP.text=shared.slice(0,20000);IMP.shared=true;V={tab:'importer'};history.replaceState(V,'',location.pathname);render()}
+startI18n();
+try{const t=sessionStorage.getItem('carga.tab');sessionStorage.removeItem('carga.tab');if(t==='backup'){V={tab:t};history.replaceState(V,'');render()}}catch(e){}
 const splash=document.getElementById('splash');
 let hidden=false;const hide=()=>{if(hidden)return;hidden=true;splash.classList.add('out');enter({tab:V.tab},V);setTimeout(()=>splash.remove(),350)};
 splash.onclick=hide;setTimeout(hide,1400);
