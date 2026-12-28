@@ -9,7 +9,11 @@ A minimalist workout logger that runs in the browser and installs like an app. A
 - Log sets, reps and weight during a session, in kg or lb
 - Drop sets, cluster sets, myo-reps, rest-pause, sets to failure and supersets
 - "Machine busy" button that suggests a substitute without changing your routine
-- Goals for heaviest weight, estimated 1RM, body weight and weekly workouts
+- Goals for heaviest weight, estimated 1RM, body weight, weekly workouts and weekly cardio minutes
+- Cardio logging (11 types) with stopwatch and HIIT interval timer
+- Unilateral exercises, logged left and right
+- Shareable monthly summary image
+- YouTube search link to check exercise form
 - Import your history from Hevy, Strong, FitNotes or a spreadsheet (CSV)
 - Backup reminder
 - Create and edit your own splits, or start from a preset
