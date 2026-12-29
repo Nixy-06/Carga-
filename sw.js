@@ -1,9 +1,12 @@
 // offline primeiro: o app abre do aparelho; versão nova é baixada ao fundo e aplicada quando o usuário tocar
-const C='carga-0e116a224b',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
+const C='carga-458dc0a0ae',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
+const MODEL='musculos-v1.glb';
 const F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
   const c=await caches.open(C);
   await c.addAll(F.map(f=>new Request(f,{cache:'reload'})));
+  // modelo 3D: guardado já na instalação; se falhar, a atualização segue e ele é baixado ao abrir o 3D
+  try{const l=await caches.open(LIBS);if(!await l.match(new URL(MODEL,self.registration.scope).href))await l.add(new URL(MODEL,self.registration.scope).href)}catch(err){}
   // vindo da versão antiga (rede primeiro), não há aviso para tocar: assume direto
   if(await caches.has('carga-v2'))await self.skipWaiting();
 })()));
@@ -23,6 +26,6 @@ async function app(r){
 }
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
-  if(r.url.startsWith(CDN))e.respondWith(lib(r));
+  if(r.url.startsWith(CDN)||r.url===new URL(MODEL,self.registration.scope).href)e.respondWith(lib(r));
   else if(r.url.startsWith(self.registration.scope))e.respondWith(app(r));
 });
