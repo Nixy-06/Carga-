@@ -26,7 +26,7 @@ A minimalist workout logger that runs in the browser and installs like an app. A
 - Exercise library with instructions (67 exercises)
 - Rest timer, configurable warm-up sets, streaks and milestones
 - Selectable themes and animations
-- Works offline
+- Works offline: the app opens from the device and asks before applying an update; the photo/PDF reader can be downloaded in Settings (about 12 MB)
 
 ## Install
 
