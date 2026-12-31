@@ -1,5 +1,5 @@
 // offline primeiro: o app abre do aparelho; versão nova é baixada ao fundo e aplicada quando o usuário tocar
-const C='carga-458dc0a0ae',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
+const C='carga-2b993b447b',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
 const MODEL='musculos-v1.glb';
 const F=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
