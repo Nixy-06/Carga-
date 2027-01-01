@@ -51,13 +51,17 @@ Then open http://localhost:8000.
 
 ## Files
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | The whole app (HTML, CSS and JavaScript) |
-| `manifest.json` | PWA metadata |
-| `sw.js` | Service worker for offline use |
-| `musculos-v1.glb` | 3D muscle model (see credits below) |
-| `icon-192.png`, `icon-512.png` | App icons |
+```
+index.html, manifest.json, sw.js
+assets/   icons and the 3D muscle model
+css/      base, components, themes
+js/       one file per area; js/ui/ for screens and interaction; js/data/ for the dictionary and exercise library
+tests/    smoke.py (needs Python and Playwright)
+```
+
+The scripts are plain (not ES modules) and share one global scope, so the order of the `<script>` tags in `index.html` matters.
+
+When you add or change a file, list it in `sw.js` (`F`) and change the cache name (`C`); `tests/smoke.py` checks both and prints the name to use.
 
 ## Credits
 

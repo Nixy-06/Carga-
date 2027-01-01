@@ -1,0 +1,24 @@
+:root{--bg:#000;--card:#1c1c1e;--line:#2c2c2e;--txt:#fff;--mut:#8e8e93;--acc:#0a84ff;--ok:#30d158;--bad:#ff453a;--onacc:#fff;--field:#111113;--nav:#161618;--soft:#0a84ff24;--ava:#0b3b66;--okbg:#0f2b1a;--okline:#1f5a3a;--okink:#04200e;--dim:#56565a;--toast:#3a3a3c;--link:#64b5ff;--warn:#2b2108;--gold:#ffd60a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);font:15px/1.4 system-ui,Roboto,sans-serif;color-scheme:dark}
+button,input,textarea,select{font:inherit;color:inherit}
+button{background:var(--line);border:0;border-radius:14px;padding:10px 16px;min-height:42px;cursor:pointer}
+input,textarea,select{background:var(--field);border:1px solid var(--line);border-radius:12px;padding:10px;width:100%;min-width:0}
+textarea{resize:vertical}
+html.calm *,html.calm *::before,html.calm *::after{animation:none!important;transition:none!important}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(env(safe-area-inset-top) + 12px) 16px 10px;display:flex;align-items:center;gap:10px;max-width:640px;margin:0 auto}
+header h1{font-size:24px;letter-spacing:-.02em;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header small{color:var(--mut);font-size:11px}
+#act{display:flex;gap:4px}
+main{max-width:640px;margin:0 auto;padding:6px 16px calc(env(safe-area-inset-bottom) + 100px)}
+nav[hidden]{display:none}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--nav);padding:6px 0 calc(env(safe-area-inset-bottom) + 6px)}
+nav button{flex:1;background:none;color:var(--mut);padding:0;font-size:12px;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button{position:relative;z-index:1}
+nav button span{display:flex;justify-content:center;width:60px;padding:4px 0;border-radius:20px;transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+nav button.on span{transform:translateY(-1px) scale(1.06)}
+nav .ind{position:absolute;top:6px;left:0;width:25%;height:31px;display:flex;justify-content:center;transition:transform .38s cubic-bezier(.3,1.25,.4,1);pointer-events:none}
+nav .ind::after{content:'';width:60px;border-radius:20px;background:var(--soft)}
+nav button.on{color:var(--acc);font-weight:600}
+svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.round{width:42px;height:42px;padding:0;border-radius:50%;background:none;display:grid;place-items:center}
