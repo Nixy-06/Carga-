@@ -1,5 +1,5 @@
 // offline primeiro: o app abre do aparelho; versão nova é baixada ao fundo e aplicada quando o usuário tocar
-const C='carga-d1bc54ee0b',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
+const C='carga-48a5a1c929',LIBS='libs-carga',CDN='https://cdn.jsdelivr.net/npm/';
 const MODEL='assets/models/musculos-v1.glb';
 const F=['./','index.html','manifest.json','assets/icons/icon-192.png','assets/icons/icon-512.png','css/base.css','css/components.css','css/themes.css','js/data/dictionary.js','js/i18n.js','js/utils.js','js/data/library.js','js/storage.js','js/ui/theme.js','js/ui/dialogs.js','js/ui/install.js','js/workouts.js','js/statistics.js','js/ui/body3d.js','js/import-export.js','js/ui/components.js','js/ui/screens.js','js/ui/navigation.js','js/ui/actions.js','js/ui/events.js','js/goals.js','js/workouts-actions.js','js/history-import.js','js/storage-actions.js','js/unilateral.js','js/cardio.js','js/ui/share.js','js/month.js','js/ui/rest-notify.js','js/ui/timer.js','js/ui/motion.js','js/ui/gestures.js','js/app.js'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{

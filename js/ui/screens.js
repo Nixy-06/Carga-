@@ -125,7 +125,7 @@ profile(){
 },
 progress(){
   const grid=[['goals','target','Metas'],['stats','chart','Estatísticas'],['exercises','dumb','Exercícios'],['calendar','cal','Calendário'],['muscles','bars','Músculos'],['month','star','Resumo do mês']];
-  return{title:'Progresso',html:`<div class="grid">${grid.map(([k,i,l])=>btn('tab',ic(i)+l,'',`data-id="${k}"`)).join('')}</div>${goalsCard()}<div class="sec">Treinos ${S.sessions.length?btn('tab','Ver todos','link','data-id="history"'):''}</div>${S.sessions.length?S.sessions.slice(-3).reverse().map(workoutCard).join(''):empty('dumb','Sem treinos')}<div class="sec">Evolução</div>${weekly()}${milestoneCard()}`};
+  return{title:'Progresso',html:`<div class="grid tiles">${grid.map(([k,i,l])=>btn('tab',ic(i)+l,'',`data-id="${k}"`)).join('')}</div>${goalsCard()}<div class="sec">Treinos ${S.sessions.length?btn('tab','Ver todos','link','data-id="history"'):''}</div>${S.sessions.length?S.sessions.slice(-3).reverse().map(workoutCard).join(''):empty('dumb','Sem treinos')}<div class="sec">Evolução</div>${weekly()}${milestoneCard()}`};
 },
 history(){
   return{title:'Histórico',html:S.sessions.length?[...S.sessions].reverse().map(workoutCard).join(''):empty('dumb','Sem treinos'),act:backBtn('progress')};
@@ -153,7 +153,7 @@ muscles(){
 },
 library(){
   const muscles=MUSCLES.filter(m=>LIB.some(x=>muscleOf(x[0])===m));
-  return{title:V.pick?'Adicionar exercício':'Biblioteca',act:backHist(),html:`<input id="lsearch" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício" value="${esc(V.q||'')}"><div class="chips">${[['','Todos'],...muscles.map(m=>[m,m])].map(([k,n])=>btn('lmuscle',n,(V.lm||'')===k?'pri':'',`data-id="${k}" aria-pressed="${(V.lm||'')===k}"`)).join('')}</div><div id="liblist" style="margin-top:12px">${libList()}</div>`};
+  return{title:V.pick?'Adicionar exercício':'Biblioteca',act:backHist(),html:`<input id="lsearch" type="search" placeholder="Buscar exercício" aria-label="Buscar exercício" value="${esc(V.q||'')}"><div class="chips line">${[['','Todos'],...muscles.map(m=>[m,m])].map(([k,n])=>btn('lmuscle',n,(V.lm||'')===k?'pri':'',`data-id="${k}" aria-pressed="${(V.lm||'')===k}"`)).join('')}</div><div id="liblist" style="margin-top:12px">${libList()}</div>`};
 },
 libitem(){
   const x=libFind(V.ex);if(!x)return{title:'Biblioteca',act:backHist(),html:empty('dumb','Nenhum exercício encontrado')};
@@ -217,7 +217,10 @@ function render(){
   applyTheme();applyMotion();
   const r=screens[S.profile.done||V.tab==='install'?V.tab:'welcome']();
   nav.hidden=!S.profile.done;
-  title.textContent=r.title;view.innerHTML=r.html;if(V.tab==='muscles'&&S.map3d)m3dMount();if(V.tab==='backup'){showStorage();if(window.caches)checkReader()}act.innerHTML=(S.profile.done&&['home','train','progress','profile'].includes(V.tab)?fireBtn():'')+(r.act||'');
+  title.textContent=r.title;view.innerHTML=r.html;
+  /* o filtro escolhido continua à vista na fileira que desliza */
+  const line=view.querySelector('.chips.line'),sel=line?.querySelector('.pri');if(sel)line.scrollLeft=sel.offsetLeft-line.offsetLeft-(line.clientWidth-sel.offsetWidth)/2;
+  if(V.tab==='muscles'&&S.map3d)m3dMount();if(V.tab==='backup'){showStorage();if(window.caches)checkReader()}act.innerHTML=(S.profile.done&&['home','train','progress','profile'].includes(V.tab)?fireBtn():'')+(r.act||'');
   const root={home:'home',install:'home',summary:'home',train:'train',cardio:'train',session:'train',splits:'train',split:'train',day:'train',templates:'train',importer:'train',review:'train',histimp:'train',library:'train',libitem:'train',profile:'profile',welcome:'profile',measures:'profile',backup:'profile'}[V.tab]||'progress';
   if(!nav.firstChild)nav.innerHTML='<i class="ind"></i>'+[['home','home','Início'],['train','dumb','Treino'],['progress','chart','Progresso'],['profile','user','Perfil']].map(([k,i,l])=>btn('tab',`<span>${ic(i)}</span>${l}`,'',`data-id="${k}"`)).join('');
   nav.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.id===root));

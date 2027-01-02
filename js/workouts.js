@@ -226,6 +226,7 @@ function ghostCard(D){
 function rirRow(t,i,j){
   if(!S.rirOn||!t.ok)return '';
   const d=n=>`data-i="${i}" data-j="${j}" data-n="${n}"`;
+  if(t.ask&&S.draft.restEnd&&!t.editRir)return '';
   if(t.ask||t.editRir)return `<div class="rir"><span class="mut grow">Quantas reps sobraram?</span>${[0,1,2,3].map(n=>btn('rir',n===3?'3+':n,t.rir===n?'pri':'',d(n),`${n===3?'3 ou mais':n} repetições na reserva`)).join('')}</div>`;
   return t.rir!=null?`<div class="rir">${btn('rirfix',`Reserva: ${t.rir===3?'3+':t.rir}`,'link',`data-i="${i}" data-j="${j}"`)}</div>`:'';
 }

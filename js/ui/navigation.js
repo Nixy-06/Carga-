@@ -2,7 +2,7 @@
 let V={tab:'home'};
 const CFGS={geral:['gear','Geral','Idioma, unidade e números do Início'],aparencia:['star','Aparência','Tema e animações'],treino:['dumb','Treino','Descanso, aquecimento e progressão'],dados:['clock','Backup e dados','Exportar, importar e arquivos'],app:['home','App','Sem internet e instalação']};
 const ROOTS=['home','train','progress','profile'];
-const VERSION='0.23.3';
+const VERSION='0.23.4';
 const key=v=>[v.tab,v.id||'',v.day||''].join();
 /* voltar para a tela anterior: usa o histórico; para outra tela: troca a atual */
 function up(tab,o={}){
